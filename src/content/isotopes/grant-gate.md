@@ -21,13 +21,25 @@ check.
 The verdict is the usual three-way: **structure, holds — arithmetic, fails —
 and the built middle is additive.**
 
+## Prior art
+
+The problem statement is Snap's, and both posts are the prior art this gate
+answers: the [MCP gateway post](https://eng.snap.com/mcp-gateway) names the
+combination check as the open next step, and the [agent format
+post](https://eng.snap.com/agent-format) is the same decision one layer up —
+declarative shape with a prose payload. Both are first drafts in a problem
+space that is brand new and moving fast. This gate is a decision about the
+same problem, made in the critic's direction: **price the set, keep the
+declaration out of the pricing, and name what is not modeled rather than round
+it up.**
+
 ## What holds, what fails
 
 - **The gate's unit is the set.** `bin/ocd` folds the whole claim set into one
   burden against one rung ceiling. There is no per-isotope check to bypass, and
   demotion takes the whole skill to tier 0. "Check the combination, not each
   tool" is literally the gate's shape.
-- **The sum had no part for the combination.** The old arithmetic priced
+- **The sum had no part for the combination.** The earlier arithmetic priced
   failures only — `distance = Σ weights × failed` — and a grant was free until
   a failure was counted. A sum of parts cannot say "these two together are
   riskier than both".
@@ -61,16 +73,16 @@ failures. The combination crosses a line none of its members crosses, before
 anything fails — the additive reading of Snap's check, enforced by
 `BoundaryStatus(distance + exposure, ceiling)`.
 
-## What the gate refuses to pretend
+## What the gate prices, and what it names
 
 `distance + exposure` is a sum, and a sum of parts has no part for the
-combination. Two non-sensitive grants do not amplify the price of a sensitive
-one; the trio prices at exactly the sum of the three. The interaction reading
-of Snap's sentence — riskier *beyond the parts* — is not modeled, and the gate
-says so instead of rounding it up: a protection that cannot name what it does
-not measure is a threshold claim with the tail cut off. The frame keeps the
-missing term on the books as its open question 7, so the gap is counted rather
-than papered over.
+combination: two non-sensitive grants do not amplify the price of a sensitive
+one, and the trio prices at exactly the sum of the three. That is a decision,
+not a blind spot. The interaction reading of Snap's sentence — riskier *beyond*
+the parts — is deliberately out of scope, and the frame keeps the missing term
+on the books as its open question 7 rather than quietly claiming it. A
+protection that cannot name what it does not measure cannot be audited against
+a curve; the name is the audit.
 
 ## Lift
 
