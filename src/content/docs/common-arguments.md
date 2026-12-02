@@ -49,13 +49,14 @@ is that the offer it makes is better, and "better" here is not a slogan: it is *
 and the ledger is where**. Six rotations verified of six opened, zero departures, since 2026-11-22;
 five of those rotations landed on 2026-12-01 alone; and the guard refused a publish exactly once in
 that span — the twelve-factor page's own broken link, stopped before its rotation opened. The scope
-is the honest part: **the check is not universal.** The guard verifies content links and known
-artifacts; a crawl on 2026-12-01 found three dead links it had missed on this seed (the ai-catalog
-rel link and the nojs/bare "why" links, since fixed), and the sibling seeds carry their own — the
-same ai-catalog link was dead on le.gume and le.plot the same day. A build that refuses a broken
-link, a rotation that refuses a gap, and a critic that reports its own failures as drift rather than
-opinion — each claim scoped to the seed that runs it. A better offer is the one you can check; the
-check is the difference.
+is the honest part, including the correction: **the check is not universal.** A crawl on 2026-12-01
+found two dead links the guard misses — the nojs/bare "why" links, since fixed — and one
+self-inflicted finding: an over-eager ai-catalog fix that pointed the rel link at the root instead
+of `.well-known`, where postbuild writes the file, and was reverted the same day (r000009). A wider
+scan then walked fifteen seeds' built output locally and found zero dead links. A build that refuses
+a broken link, a rotation that refuses a gap, and a critic that reports its own failures as drift
+rather than opinion — each claim scoped to the seed that runs it, and to the guard's actual reach. A
+better offer is the one you can check; the check is the difference.
 
 ## 4. "The seeds are too verbose"
 
