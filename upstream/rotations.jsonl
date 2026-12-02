@@ -8,3 +8,5 @@
 {"event":"rotation","rotation":"r000004","isotope":"rules","subject":"f38482973f26cf670a643a99c32b64a00fd12969","gates":["build","smoke","guard"],"at":"2026-12-02T04:20:50.298Z"}
 {"event":"open","isotope":"rules","note":"common arguments page","at":"2026-12-02T04:27:25.118Z"}
 {"event":"rotation","rotation":"r000005","isotope":"rules","subject":"5a3bd9c28d62a6051893dfe87f18c7f4679b0831","gates":["build","smoke","guard"],"at":"2026-12-02T04:27:25.159Z"}
+{"event":"open","isotope":"rules","note":"verbosity argument and critic stance","at":"2026-12-02T04:30:31.762Z"}
+{"event":"rotation","rotation":"r000006","isotope":"rules","subject":"d52aa00db5a6a47d7f6c1dba7e45bfbd78f08cf3","gates":["build","smoke","guard"],"at":"2026-12-02T04:30:31.800Z"}
