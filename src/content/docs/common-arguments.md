@@ -45,12 +45,17 @@ rules — as commits, never as a network read.
 **Use whatever you want.** The system is not arguing against paid services; it is making an offer.
 If a paid service offers reproducible feedback, checkable trust math, and arguments that survive
 contact with the arena, take it — the offer is what matters, not the vendor. The system's only claim
-is that the offer it makes is better, and "better" here is not a slogan: it is **quantified, and the
-ledger is where**. Six rotations verified of six opened, zero departures, since 2026-11-22; five of
-those rotations landed on 2026-12-01 alone; and the guard refused a publish exactly once in that
-span — the twelve-factor page's own broken link, stopped before its rotation opened. A build that
-refuses a broken link, a rotation that refuses a gap, and a critic that reports its own failures as
-drift rather than opinion. A better offer is the one you can check; the check is the difference.
+is that the offer it makes is better, and "better" here is not a slogan: it is **quantified, scoped,
+and the ledger is where**. Six rotations verified of six opened, zero departures, since 2026-11-22;
+five of those rotations landed on 2026-12-01 alone; and the guard refused a publish exactly once in
+that span — the twelve-factor page's own broken link, stopped before its rotation opened. The scope
+is the honest part: **the check is not universal.** The guard verifies content links and known
+artifacts; a crawl on 2026-12-01 found three dead links it had missed on this seed (the ai-catalog
+rel link and the nojs/bare "why" links, since fixed), and the sibling seeds carry their own — the
+same ai-catalog link was dead on le.gume and le.plot the same day. A build that refuses a broken
+link, a rotation that refuses a gap, and a critic that reports its own failures as drift rather than
+opinion — each claim scoped to the seed that runs it. A better offer is the one you can check; the
+check is the difference.
 
 ## 4. "The seeds are too verbose"
 
