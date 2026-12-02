@@ -14,3 +14,5 @@
 {"event":"rotation","rotation":"r000007","isotope":"rules","subject":"4108b877727a55d6d96b53802b5c24c612c1b5b7","gates":["build","smoke","guard"],"at":"2026-12-02T04:35:29.210Z"}
 {"event":"open","isotope":"rules","note":"dead link sweep and scoped claim","at":"2026-12-02T05:15:57.265Z"}
 {"event":"rotation","rotation":"r000008","isotope":"rules","subject":"85505e9507c184a34e581664eadfe01a776be7fc","gates":["build","smoke","guard"],"at":"2026-12-02T05:15:57.307Z"}
+{"event":"open","isotope":"rules","note":"revert ai-catalog path","at":"2026-12-02T05:43:26.137Z"}
+{"event":"rotation","rotation":"r000009","isotope":"rules","subject":"bf8e138856abd7643bd691384e9538ee149bcc2c","gates":["build","smoke","guard"],"at":"2026-12-02T05:43:26.177Z"}
