@@ -49,6 +49,26 @@ is that the offer it makes is better, and "better" here is not a slogan: it is a
 to publish a broken link, a rotation that refuses a gap, and a critic that reports its own failures
 as drift rather than opinion. A better offer is the one you can check; the check is the difference.
 
+## 4. "The seeds are too verbose"
+
+Foreseen, and the answer has two halves. **le.gume has to be verbose** — it is a school: each lesson
+carries the idea, a picture, what it buys, what it costs, and *skip it when*, because a rule taught
+without its costs and its skip-conditions teaches cargo-culting. Verbosity there is the role, not the
+defect. **The other seeds are the proof the system does not require it.** This seed's pages are one
+argument each, terse, and the gates check them instead of the prose selling them. A verbose school
+and terse tools is not a contradiction; it is two audiences — the person who must learn, and the
+person who must check.
+
+## The critic's stance — the checklists cut both ways
+
+le.critic will be quick to apply the OWASP and twelve-factor arguments **in either direction**: the
+same ten rows that defend this seed can be turned on the cluster's claims and will find their gaps —
+the ASI page's two partials are the seed's own, stated first, because a critic that spares itself has
+no standing to spare anyone else. Speed comes from the arguments being composable and checked: the
+checklists are already run, the evidence is already cited, so tearing apart and defending are the
+same page read twice. That symmetry is the critic's only product — reproducible feedback, not
+advocacy.
+
 ## The house rule, restated
 
 An argument you cannot reproduce is a position. The seeds exist so each argument can be lifted,
