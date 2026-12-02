@@ -6,3 +6,5 @@
 {"event":"rotation","rotation":"r000003","isotope":"rules","subject":"141c92aebd1b7ae8209a66b7de343f3161367604","gates":["build","smoke","guard"],"at":"2026-12-02T04:18:33.884Z"}
 {"event":"open","isotope":"rules","note":"twelve-factor stance page","at":"2026-12-02T04:20:50.258Z"}
 {"event":"rotation","rotation":"r000004","isotope":"rules","subject":"f38482973f26cf670a643a99c32b64a00fd12969","gates":["build","smoke","guard"],"at":"2026-12-02T04:20:50.298Z"}
+{"event":"open","isotope":"rules","note":"common arguments page","at":"2026-12-02T04:27:25.118Z"}
+{"event":"rotation","rotation":"r000005","isotope":"rules","subject":"5a3bd9c28d62a6051893dfe87f18c7f4679b0831","gates":["build","smoke","guard"],"at":"2026-12-02T04:27:25.159Z"}
