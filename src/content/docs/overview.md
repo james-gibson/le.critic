@@ -4,7 +4,6 @@ description: What the critic argues, the premise it tests, and what it does not 
 order: 1
 updated: 2026-12-02
 tags: critic, claim, premise, scope
-seeds: reader, maintainer, packager
 ---
 
 # The claim

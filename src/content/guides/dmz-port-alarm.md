@@ -4,7 +4,6 @@ description: A DMZ witness sink bound to every interface for three and a half mi
 order: 4
 updated: 2026-11-21
 tags: dmz, ports, alarm, network, incident
-seeds: maintainer
 ---
 
 # The three-minute port

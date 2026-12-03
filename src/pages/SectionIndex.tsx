@@ -3,7 +3,6 @@ import { Link } from 'react-router-dom'
 import { Badge } from '../components/silicon-ui/badge/badge'
 import { MotionReveal } from '../lib/motion'
 import { SECTIONS, pagesIn, sectionMeta, type SectionId } from '../lib/content'
-import { lateralSeeds, scale } from '../lib/seeds'
 import { usePageMeta } from '../lib/usePageMeta'
 
 export function SectionIndex({ section }: { section: SectionId }) {
@@ -24,73 +23,6 @@ export function SectionIndex({ section }: { section: SectionId }) {
       <h1 className="mt-3 max-w-2xl text-4xl font-semibold tracking-tight text-body sm:text-5xl">
         {meta.blurb}
       </h1>
-
-      {section === 'seeds' && (
-        <div className="mt-10 overflow-x-auto rounded-2xl border border-line">
-          <table className="w-full border-collapse text-left text-sm">
-            <thead className="bg-surface-2 text-body">
-              <tr>
-                <th className="border-b border-line px-4 py-3 font-semibold">Rung</th>
-                <th className="border-b border-line px-4 py-3 font-semibold">Readiness</th>
-                <th className="border-b border-line px-4 py-3 font-semibold">Seed</th>
-              </tr>
-            </thead>
-            <tbody>
-              {scale()
-                .filter((step) => !(hideNoScript && step.level === -3))
-                .map((step) => (
-                  <tr key={step.level}>
-                  <td className="border-b border-line-soft px-4 py-3 font-mono text-xs text-muted">
-                    {step.level}
-                  </td>
-                  <td className="border-b border-line-soft px-4 py-3">
-                    <span className="text-body">{step.label}</span>
-                    <span className="mt-0.5 block text-xs text-muted">{step.touches}</span>
-                  </td>
-                  <td className="border-b border-line-soft px-4 py-3">
-                    {step.seeds.map((seed) => (
-                      <Link
-                        key={seed.id}
-                        to={`/seeds/${seed.id}`}
-                        className="text-accent underline decoration-accent/30 underline-offset-4 hover:decoration-accent"
-                      >
-                        {seed.title}
-                      </Link>
-                    ))}
-                  </td>
-                </tr>
-              ))}
-              <tr>
-                <td className="px-4 py-3 font-mono text-xs text-muted">—</td>
-                <td className="px-4 py-3">
-                  <span className="text-body">Register</span>
-                  <span className="mt-0.5 block text-xs text-muted">
-                    writes for any rung; the voice, not the ladder
-                  </span>
-                </td>
-                <td className="px-4 py-3">
-                  {lateralSeeds().map((seed) => (
-                    <Link
-                      key={seed.id}
-                      to={`/seeds/${seed.id}`}
-                      className="text-accent underline decoration-accent/30 underline-offset-4 hover:decoration-accent"
-                    >
-                      {seed.title}
-                    </Link>
-                  ))}
-                </td>
-              </tr>
-            </tbody>
-          </table>
-          {hideNoScript && (
-            <p className="border-t border-line-soft px-4 py-3 text-xs text-muted">
-              Rung −3 is hidden by JavaScript. Turn scripts off if you want to see it — and the rest
-              of this page will go with it, because the script that hid the rung is the script that
-              drew the table. That is the entire joke, and it is also the argument.
-            </p>
-          )}
-        </div>
-      )}
 
       <div className="mt-4 flex flex-wrap gap-2 text-xs text-muted">
         <Badge size="sm">{pages.length} pages</Badge>

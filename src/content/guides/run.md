@@ -4,7 +4,6 @@ description: Regenerate the summary and the universe, then run the gates that de
 order: 1
 updated: 2026-11-21
 tags: model, build, gates
-seeds: maintainer
 ---
 
 # Run the critic
@@ -42,8 +41,7 @@ prevents:
 - **Nothing private ships** — no source map, no `/src/` URL, no absolute home path, private key,
   cloud key id or hardcoded credential, no loopback or `localhost` URL, no placeholder in a shell.
 - **The content is the site** — every page in the bundle, every site-path link resolving to a
-  route, every route in `llms.txt`, every isotope declaring its `slots:` and `presumes:`, every
-  seed page agreeing with the ladder in `src/lib/seeds.ts` and with its own entrance.
+  route, every route in `llms.txt`, every isotope declaring its `slots:` and `presumes:`.
 - **The claims stay checkable** — the satire pages still carry no stylesheet or script, the deck
   carries no script and a dated commit, there is exactly one agent door, the sitemap lists every
   route and the AI catalog lists `llms.txt`, the feed lists every page, `rules.md` defines
@@ -58,7 +56,7 @@ throws — it is a separate command, not part of `npm run build`.
 
 ## The rotation record
 
-The seed's unit of account is a **rotation**: one verified update cycle. It keeps its own
+The site's unit of account is a **rotation**: one verified update cycle. It keeps its own
 append-only ledger at `upstream/rotations.jsonl` instead of reporting to a counter elsewhere, and
 `scripts/rotation-state.mjs` derives the state from that ledger alone. A `rotation` resets the
 distance and closes an open cycle; a `depart` adds 8. The rungs are 42i's, unchanged:
@@ -75,13 +73,13 @@ npm run rotation -- depart --kind guard --isotope rules
 The id is allocated when the line lands, so a rotation that was recorded but not committed does
 not exist for the next cycle. That is what makes `gate` meaningful: it refuses a gap in the id
 sequence, a cycle left open, and a rung of `DEGRADED` or worse. `MINOR` still publishes, with its
-departures printed — distance 8 is a bad day, not a broken seed.
+departures printed — distance 8 is a bad day, not a broken site.
 
 The site publishes the state it acted on as `dist/rotations.json`, and the publish guard compares
-it against the ledger. A page that says the seed is at one rung while the ledger derives another
+it against the ledger. A page that says the site is at one rung while the ledger derives another
 is a red build, not a stale page.
 
-## The rules the seed defers to
+## The rules the site defers to
 
 `upstream/rules.md` is vendored from `le.gume` with a version and a SHA-256 in
 `upstream/manifest.json`. The rules are not copied into `AGENTS.md`: a copy drifts, and nobody can
@@ -93,7 +91,7 @@ node scripts/sync-upstream.mjs    # re-vendor, then commit
 ```
 
 CI runs the check before the build, so a cycle cannot deploy against a rule list it has outgrown.
-A rule this seed replaces is recorded in `upstream/overrides.md` with a reason, which is
+A rule this site replaces is recorded in `upstream/overrides.md` with a reason, which is
 RULES-08: an override is a departure with a reason, not an edit to the parent list.
 
 ## In CI
@@ -117,7 +115,7 @@ report can always be re-derived from the same inputs.
 
 ## What these gates are not
 
-They check the artifact this seed publishes; they do not audit a live surface. The defences that
+They check the artifact this site publishes; they do not audit a live surface. The defences that
 are measured at runtime — a declared jumpbox, a bounded response cycle, a jail's per-IP ban — are
 narrated in [A value is not a verdict](/guides/le-roy-jenkins), and the model's scope limit is
 declared on [the critic](/docs/overview).

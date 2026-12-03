@@ -5,7 +5,6 @@ import { neighbours, sectionMeta, type Page } from '../lib/content'
 import { markdownComponents } from '../lib/markdown'
 import { FileView } from '../components/FileView'
 import { useFileView } from '../lib/fileview'
-import { SeedPanel } from '../components/SeedPanel'
 import { usePageMeta } from '../lib/usePageMeta'
 
 export function DocPage({ page }: { page: Page }) {
@@ -53,8 +52,6 @@ export function DocPage({ page }: { page: Page }) {
             </a>
           </div>
         </header>
-
-        {page.section === 'seeds' && <SeedPanel seedId={page.slug} />}
 
         <div className="pb-4">
           <ReactMarkdown remarkPlugins={[remarkGfm]} components={markdownComponents}>

@@ -6,7 +6,6 @@ updated: 2026-11-29
 slots: pricing-per-grant, claimed-tier
 presumes: python3, lattice.json, the isotope canon
 tags: isotope, grants, exposure, 42i, boundary, snap, mcp
-seeds: maintainer, packager
 ---
 
 # The grant gate — a set-level check that prices the combination, additively

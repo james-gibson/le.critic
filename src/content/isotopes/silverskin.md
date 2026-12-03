@@ -18,4 +18,4 @@ a documentation site whose content, navigation, guard and deploy are all one che
 - **The guard is the gate.** A weakened check invalidates every other claim.
 - **Deploy is push.** GitHub Pages, no runtime service.
 
-This seed is a silverskin instance. Take the content model, the guard chain, and the deploy.
+This site is a silverskin instance. Take the content model, the guard chain, and the deploy.

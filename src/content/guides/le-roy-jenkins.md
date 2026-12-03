@@ -4,7 +4,6 @@ description: The le.roy jenkins run, an nginx upgrade, and the red light in the 
 order: 3
 updated: 2026-11-19
 tags: honeypot, fail2ban, nginx, hysteresis
-seeds: maintainer
 ---
 
 # A value is not a verdict

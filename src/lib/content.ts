@@ -16,11 +16,6 @@ export const SECTIONS = [
     blurb: 'The model, the failure modes, and the verification criteria the critic reports.',
   },
   {
-    id: 'seeds',
-    label: 'Seeds',
-    blurb: 'Bodies of knowledge with a stated audience, a stated assumption and an entrance.',
-  },
-  {
     id: 'guides',
     label: 'Guides',
     blurb: 'Run the critic, read the charts, and query the report.',
@@ -51,8 +46,6 @@ export type Page = {
   order: number
   updated: string
   tags: string[]
-  /** seed ids this page belongs to; a page can be shared by several seeds */
-  seeds: string[]
   /** the file itself, frontmatter included — what "file mode" renders */
   raw: string
   body: string
@@ -125,10 +118,6 @@ function toPage(path: string, source: string): Page | null {
     order: Number(data.order ?? 999),
     updated: data.updated || '',
     tags: (data.tags || '')
-      .split(',')
-      .map((t) => t.trim())
-      .filter(Boolean),
-    seeds: (data.seeds || '')
       .split(',')
       .map((t) => t.trim())
       .filter(Boolean),

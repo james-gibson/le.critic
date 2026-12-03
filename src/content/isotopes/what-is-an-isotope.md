@@ -4,7 +4,6 @@ description: The smallest working system that demonstrates one pattern completel
 order: 1
 updated: 2026-11-19
 tags: isotopes, format
-seeds: packager
 ---
 
 # What an isotope is

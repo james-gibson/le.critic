@@ -11,28 +11,12 @@ import { motion } from 'motion/react'
 import { useLocation } from 'react-router-dom'
 import { motionTokens } from '../components/silicon-ui/motion-tokens'
 import { PAGES } from './content'
-import { getSeed } from './seeds'
 
 /**
- * The motion budget, set by the ladder.
- *
- * The seeds sit on a readiness scale. That scale is also a claim about attention:
- * someone at rung 0 is deciding, not decorating, and an animated border on the
- * page they are reading is friction rather than delight. So the default motion
- * budget follows the rung —
- *
- *     rungs 0–1  still    no reveals, no counting numbers
- *     rungs 2–3  calm     reveals and counters, no ambient loops
- *     rung 4+    full     everything the design calls for
- *
- * — and the reader can override it in the header. The override is stored, because
- * a preference that resets on navigation is not a preference. Reduced-motion is
- * not an override: it wins, always.
- *
- * Silicon UI already honours `prefers-reduced-motion` inside its own components.
- * This ladder is a second, product-level setting for readers who want less motion
- * without telling their operating system about it; pages ask for the mode before
- * they mount an animated component at all.
+ * The motion budget. Calm by default: reveals and counters, no ambient loops.
+ * The design catalogue is the one page allowed to be loud. The reader can
+ * override the budget in the header; the override is stored, so it survives
+ * navigation. Reduced-motion is not an override: it wins, always.
  */
 export type MotionMode = 'still' | 'calm' | 'full'
 
@@ -95,23 +79,8 @@ export function MotionProvider({ children }: { children: ReactNode }) {
     // to be loud by default.
     if (route === '/design') return 'full'
 
-    // A page's budget comes from the seeds it belongs to, taking the lowest rung
-    // so a page shared by two audiences is safe for both.
-    const seedId = route.startsWith('/seeds/') ? route.split('/')[2] : undefined
-    const page = PAGES.find((candidate) => `/${candidate.path}` === route)
-    const seedIds = seedId ? [seedId] : (page?.seeds ?? [])
-    const rungs = seedIds
-      .map((id) => getSeed(id)?.rung)
-      .filter((rung): rung is number => typeof rung === 'number')
+    return 'calm'
 
-    // No seed: the home page, a section index, the 404. The front door serves
-    // every rung, so it gets the middle budget rather than the loudest.
-    if (!rungs.length) return 'calm'
-
-    const rung = Math.min(...rungs)
-    if (rung <= 1) return 'still'
-    if (rung <= 3) return 'calm'
-    return 'full'
   }, [pathname])
 
   const setMode = useCallback((mode: MotionMode) => {

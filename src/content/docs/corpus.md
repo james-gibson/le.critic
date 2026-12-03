@@ -4,7 +4,6 @@ description: A frozen, hashed snapshot of one machine's agent sessions — rewor
 order: 6
 updated: 2026-12-02
 tags: corpus, measurements, charts, snapshot
-seeds: maintainer, packager
 ---
 
 # The measured corpus

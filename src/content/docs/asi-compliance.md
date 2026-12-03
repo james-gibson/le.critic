@@ -1,48 +1,44 @@
 ---
-title: ASI compliance — would an OWASP reviewer spot it?
-description: The seed's controls mapped to the OWASP ASI Top 10, each row naming the actual artifact that implements it — so a reviewer can spot what was previously only inferable.
+title: OWASP ASI, scoped to this build
+description: The OWASP Agentic Security Initiative risks, each marked for what it was checked against — this build pipeline, or a running service. The service column is open for every row.
 order: 9
 updated: 2026-12-02
-tags: owasp, asi, compliance, security, gates
-seeds: maintainer
+tags: owasp, asi, scope, pipeline, status
 ---
 
-# ASI compliance — would an OWASP reviewer spot it?
+# OWASP ASI, scoped to this build
 
-The seed throws a lot of evidence at once — SHA-frozen snapshots, a rotation ledger, deterministic
-gates, rung-based drift. A reviewer familiar with the OWASP Agentic Security Initiative would
-**recognize** most of the controls, but nothing here names them, so compliance is inferable rather
-than spottable. This page makes it spottable: each control, the artifact that implements it, and the
-gap that remains.
+This page maps the OWASP ASI Top 10 onto the controls that exist here. It is scoped, and the scope is
+the point. Every row has two columns. The **pipeline** column says what the build chain does against that
+risk. The **service** column is about a running system, and it is **not measured** for any row, because
+this repository does not run a service that an agent can reach.
 
-| risk | status | the artifact that implements it |
+A pipeline result does not transfer to a service. A build that refuses a bad snapshot says nothing about
+whether a live tool surface can be driven by an attacker.
+
+| risk | pipeline (this build) | service (a running system) |
 | --- | --- | --- |
-| ASI-01 Prompt injection | PASS | the seed takes no runtime input; every ingested corpus and scan is SHA-256 verified **before** the build consumes it — `ocd-data.mjs` and `scan-data.mjs` refuse a file that does not match its manifest |
-| ASI-02 Insecure tool use | PASS | the tools are the fixed `package.json` scripts; the rotation refuses unknown verbs by name; no `eval`/`exec`/`shell` anywhere in the pipeline |
-| ASI-03 Excessive agency | PASS | capability is bounded by construction: build → gates → publish guard; there is no open-ended action the pipeline can take |
-| ASI-04 Unauthorized escalation | PASS | publish requires the rotation to verify against gates `build,smoke,guard` with the commit as subject; the seed cannot promote its own rung — departures accumulate, and `DEGRADED` refuses the cycle. *A claim authorizes nothing; a completed requirement authorizes* |
-| ASI-05 Trust boundary | PARTIAL | upstream rules arrive as a vendored commit, never a network read (`sync-upstream.mjs`); snapshots are SHA-pinned. The gap: identity is the ledger and the hashes, not a cross-agent signature — fine for one seed, unproven for many |
-| ASI-06 Logging & audit | PASS | the rotation ledger is append-only, ids are allocated at write time, and a gap refuses the cycle; freshness stamps every snapshot; the guard reports the file set it checked |
-| ASI-07 Insecure identity | PARTIAL | identity is derived, never typed: commit subjects, SHA receipts, contiguous rotation ids. Not DIDs — but the same principle the cluster's rules are written in |
-| ASI-08 Policy bypass | PASS | every gate is a deterministic predicate — rotation gate, doomlint, a11y, contrast, freshness, overflow; no LLM sits in the publish path, and a failing check refuses rather than warns |
-| ASI-09 Supply chain integrity | PASS | `data/ocd` and `data/scans` are frozen with per-file SHA-256 and a manifest that refuses mismatch; upstream is vendored at a pinned commit; `package-lock.json` is pinned; the build stops on any drift |
-| ASI-10 Behavioral anomaly | PASS | the rung ladder is the drift detector: departures accumulate by 8, distance resets only on a rotation, `DEGRADED` stops the cycle, and `abandon` closes a cycle that will not verify — the gates are the circuit breakers |
+| ASI-01 Prompt injection | **pass, for the pipeline**: it takes no runtime input. The corpus and scans are SHA-256 checked before the build reads them. | not measured |
+| ASI-02 Insecure tool use | **pass, for the pipeline**: the rotation refuses unknown verbs by name, and the only process call is `git rev-parse --short HEAD` with fixed arguments in two scripts. There is no `eval` and no shell string. | not measured |
+| ASI-03 Excessive agency | **pass, for the pipeline**: the steps are a fixed chain of build, gates and publish. Nothing in the chain acts on its own output. | not measured |
+| ASI-04 Unauthorized escalation | **partial**: publish needs a rotation with the commit as its subject, and the gates are named in the ledger. The ledger records the gate names, not their exit codes. A claim is not a completed requirement until the gates run. | not measured |
+| ASI-05 Trust boundary | **partial**: upstream rules arrive as a vendored commit, never a network read in the build. Identity is the ledger and the hashes, not a signature. | not measured |
+| ASI-06 Logging and audit | **pass, for the pipeline**: the rotation ledger is append-only, ids are allocated when the line is written, and a gap refuses the cycle. | not measured |
+| ASI-07 Insecure identity | **partial**: identities are derived from commits and hashes, not from keys. | not measured |
+| ASI-08 Policy bypass | **partial**: each gate is a deterministic check and no model sits in the publish path. The gates have no seeded-fault tests yet, so a gate that stopped refusing would not be noticed. | not measured |
+| ASI-09 Supply chain | **pass, for the pipeline**: frozen data carries per-file hashes and a manifest, the lockfile is pinned, and the rules are vendored at a pinned commit. | not measured |
+| ASI-10 Behavioral anomaly | **not measured**: the rotation ledger counts this site's own publish departures. It observes no service and no agent. | not measured |
 
-## Summary: 8 pass, 2 partial, 0 fail
+## Summary
 
-The two partials are the same gap in two costumes: the seed's trust boundary and identity are
-**content-addressed rather than signed** — hashes and ledgers, not keys. That is the right trade for
-one seed publishing a static site; it is the wrong trade the moment two seeds delegate to each other.
+For the pipeline: five rows pass (ASI-01, -02, -03, -06, -09), four are partial (ASI-04, -05, -07, -08), and
+ASI-10 is not measured. For services: no row is measured. The two partials a reviewer should read first are
+ASI-04 and ASI-08, because both bear on whether a gate that refuses is actually run.
 
-## The arena connection
+## What would change a row
 
-The cluster security arguments are the set-theoretic forms of these controls, so the two pages read
-as one:
+- **ASI-04:** record each gate's exit code from its own run, and refuse a rotation whose subject is not the commit being built.
+- **ASI-08:** add seeded-fault tests that plant one fault per gate and assert the named refusal.
+- **ASI-10:** a behaviour measurement from a running system, against a known-answer sequence. The model harness is not one.
 
-- ASI-04 *no self-promotion* is the arena's *self-promotion is safe because output is not trusted*.
-- ASI-05 *trust boundary* is the gate's `verify` against `derive` — a supplied set is a filtered
-  stream, and a filtered stream rebuilds a history that never happened.
-- ASI-10 *behavioural anomaly* is `le.critic`'s own FM reading — wobble detected as static.
-
-The seed's compliance is the cluster's compliance, one level down: deterministic gates, derived
-identity, and a rung that moves on departures.
+Each open row is a status line, not a reproduction. The reproduction for any service-level gap waits for its fix.

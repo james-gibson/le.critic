@@ -4,7 +4,6 @@ description: Why the critic is deterministic for a seed, and what the freshness 
 order: 2
 updated: 2026-11-21
 tags: reproducible, seed, freshness
-seeds: maintainer
 ---
 
 # Reproducibility
@@ -38,8 +37,8 @@ The model exists twice, and they must stay in step:
 | `scripts/critic-model.mjs` | the build-time model, run by the generators |
 | `kb/scripts/lab/redteam/local-time-fm-purple.py` | the lab's runnable purple-team test |
 
-They are the same maths in two languages. The seed's build only uses the `.mjs`; the Python is
-the lab-side instrument that made the proxy and the magic measurable before this seed existed.
+They are the same maths in two languages. The site's build only uses the `.mjs`; the Python is
+the lab-side instrument that made the proxy and the magic measurable before this site existed.
 
 ## Regenerate
 

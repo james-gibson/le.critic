@@ -4,7 +4,6 @@ description: The layered isotope design, read from the scans: the wildcard edge 
 order: 6
 updated: 2026-11-27
 tags: isotope, exposure, fire-marshall, defence, scores
-seeds: reader, maintainer
 ---
 
 # The stacked defence, scored

@@ -4,7 +4,6 @@ description: Where the battleship arena is a fair illustration of a limit, and w
 order: 5
 updated: 2026-12-02
 tags: limits, battleship, illustration, scope
-seeds: reader, maintainer, packager
 ---
 
 # Limits prod will not enforce

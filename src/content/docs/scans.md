@@ -4,7 +4,6 @@ description: The exposure and protection scans as a frozen, hashed receipt — t
 order: 7
 updated: 2026-12-02
 tags: scans, exposure, protections, receipt, snapshot
-seeds: maintainer, packager
 ---
 
 # The scan receipt

@@ -1,6 +1,5 @@
 import { useEffect } from 'react'
 import { Outlet, useLocation } from 'react-router-dom'
-import { EraProvider } from '../lib/era'
 import { FileViewProvider } from '../lib/fileview'
 import { MotionProvider } from '../lib/motion'
 import { SiteFooter } from './SiteFooter'
@@ -14,7 +13,6 @@ export function Layout() {
   }, [pathname])
 
   return (
-    <EraProvider>
       <FileViewProvider>
         <MotionProvider>
       <div className="flex min-h-screen flex-col">
@@ -26,6 +24,5 @@ export function Layout() {
       </div>
         </MotionProvider>
       </FileViewProvider>
-    </EraProvider>
   )
 }

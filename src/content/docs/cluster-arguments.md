@@ -1,13 +1,16 @@
 ---
 title: The cluster security arguments
-description: The battleship arena's theorems, stated as arguments a critic can level and a build can check — each with its measured run, and the line between what transfers to the cluster and what stays in the arena.
+description: Illustrations from the battleship arena, each with its measured run, and the line between what the illustration shows and what it does not. Not theorems about the cluster.
 order: 8
 updated: 2026-12-01
-tags: arena, cluster, security, arguments, wobble, zero-trust, replay, theorem
-seeds: maintainer
+tags: arena, cluster, illustration, arguments, wobble, zero-trust, replay
 ---
 
 # The cluster security arguments
+
+These are illustrations from a game. The arena is a search surrogate with hand-chosen weights, and its runs
+are not evidence about a cluster. Each section shows a limit of the arena or a mechanism the arena makes
+visible. The [limits](/docs/limits) page says what the arena cannot show.
 
 These are the arguments the critic makes about the cluster's security claims, measured in the
 battleship arena — one genome, two sides, one seed discipline, every rung runnable in one line
@@ -67,7 +70,7 @@ host never reads it, and the caller cannot tell the decoy from a portal. Twenty-
 twenty-five watcher detections, zero host knowledge (`sample-l0`). Two properties transfer: the
 honeypotted node is not the detector, and the decoy is invisible to the marked node.
 
-## A boundary red can wait for is a boundary red will always use
+## A boundary red can wait for is a boundary red used in the run
 
 One grace tick per cycle keeps the old cycle's routes working, and red concentrates there: three of
 thirty-seven replays verify, all at the boundary, through the same gate that refuses everywhere
@@ -92,7 +95,7 @@ never charged. The silent attack, unclaimed, does not exist: fifty-nine drops, z
 blue dodges (`sample-p2`). Dev null sits below the wobble: a dropped entry never reaches the price
 (`sample-p3`). Silence is not a weapon under the rotation; it is non-existence.
 
-## The side-swap — the theorem has no colour
+## The side-swap — the same result in both orientations
 
 Red builds blue's test, blue runs red's. The challenge found four hidden label-dependencies before
 it mirrored — first-mover order, event labels, metric filters, board draw — and after the fixes the
@@ -114,5 +117,5 @@ the arena is a parameter kept so the relations can be measured.
 
 Each argument is a run: `python3 battleship-purple.py --variant battleship --seed 42 …` with the
 flags named in the receipts. The samples on the bench are the frozen outputs; a rerun that does not
-reproduce them is a drift report, not a disagreement. The same rule as the rest of this seed:
+reproduce them is a drift report, not a disagreement. The same rule as the rest of this site:
 reproduce, then argue.

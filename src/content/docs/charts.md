@@ -4,7 +4,6 @@ description: A build-time summary derived from the model, hand-drawn SVG, and no
 order: 3
 updated: 2026-11-19
 tags: charts, svg, build
-seeds: maintainer, packager
 ---
 
 # How the charts are built

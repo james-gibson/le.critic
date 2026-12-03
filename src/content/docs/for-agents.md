@@ -4,7 +4,6 @@ description: The machine entry, the routes, the commands, and the invariants tha
 order: 5
 updated: 2026-11-21
 tags: agents, contract
-seeds: maintainer
 ---
 
 # For agents

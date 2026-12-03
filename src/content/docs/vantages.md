@@ -4,7 +4,6 @@ description: The same call, watched from behind no protection, a gate, a front d
 order: 3
 updated: 2026-12-02
 tags: vantage, visibility, gate, tiers
-seeds: reader, maintainer, packager
 ---
 
 # What each vantage sees

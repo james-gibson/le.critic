@@ -4,7 +4,6 @@ description: The failures where the premise did not hold, in the lab's own histo
 order: 4
 updated: 2026-12-02
 tags: dirty-cases, heartbleed, incidents, premise
-seeds: reader, maintainer, packager
 ---
 
 # Dirty cases

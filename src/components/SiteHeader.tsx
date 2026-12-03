@@ -1,6 +1,5 @@
 import { NavLink } from 'react-router-dom'
 import { SECTIONS } from '../lib/content'
-import { useEra } from '../lib/era'
 import { useFileView } from '../lib/fileview'
 import { MotionToggle } from './MotionToggle'
 
@@ -9,7 +8,6 @@ const linkBase =
 const linkActive = 'bg-surface-2 text-body'
 
 export function SiteHeader() {
-  const { era, setEra } = useEra()
   const { view, setView } = useFileView()
 
   return (
@@ -81,14 +79,6 @@ export function SiteHeader() {
             title={view === 'file' ? 'Render the page' : 'Show the source file'}
           >
             {view === 'file' ? 'render' : 'file'}
-          </button>
-          <button
-            type="button"
-            onClick={() => setEra(era === 'retro' ? 'modern' : 'retro')}
-            className="shrink-0 rounded-lg border border-line px-2.5 py-1.5 text-xs text-muted transition-colors hover:border-accent/50 hover:text-body"
-            title={era === 'retro' ? 'Restore modern rendering' : 'Render as HTML 2.0'}
-          >
-            {era === 'retro' ? '2026' : 'HTML 2.0'}
           </button>
         </div>
       </div>

@@ -4,7 +4,6 @@ description: The classes the critic would never approve, each with its coverage 
 order: 2
 updated: 2026-12-02
 tags: refusals, coverage, status
-seeds: reader, maintainer, packager
 ---
 
 # What the critic refuses to approve

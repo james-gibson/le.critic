@@ -4,7 +4,6 @@ description: hweat-penny prices verified answers in pennies. This is what that p
 order: 6
 updated: 2026-12-02
 tags: counter-story, hweat-penny, price, unverified
-seeds: reader, maintainer, packager
 ---
 
 # The counter story

@@ -4,7 +4,6 @@ description: A protocol mismatch, a green status page, and the client that could
 order: 4
 updated: 2026-11-22
 tags: mcp, handshake, observability, drift
-seeds: maintainer
 ---
 
 # The mirror said healthy

@@ -4,7 +4,6 @@ description: Six days, a dead edge proxy, and 1,789 consecutive postures that re
 order: 5
 updated: 2026-11-28
 tags: nginx, unattended-upgrades, delivery, hysteresis, incident
-seeds: maintainer
 ---
 
 # A verdict is not a delivery

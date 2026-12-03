@@ -208,12 +208,11 @@ await rm(PRERENDER, { recursive: true, force: true })
 // section therefore appears here without this map being edited, under its slug.
 const LABELS = {
   docs: 'Docs',
-  seeds: 'Seeds',
   guides: 'Guides',
   isotopes: 'Isotopes',
   pitch: 'Pitch',
 }
-const SECTION_ORDER = ['docs', 'seeds', 'guides', 'isotopes', 'pitch']
+const SECTION_ORDER = ['docs', 'guides', 'isotopes', 'pitch']
 
 function frontmatter(source) {
   const match = /^---\r?\n([\s\S]*?)\r?\n---/.exec(source)
@@ -253,36 +252,49 @@ pages.sort((a, b) => a.section.localeCompare(b.section) || a.order - b.order || 
 const lines = [
   '# le.critic',
   '',
-  '> A critic that runs the local-time FM carrier model and reports the failure',
-  '> modes and verification criteria as reproducible feedback.',
+  '> A critic that reports the failure modes and verification criteria of a local-time',
+  '> carrier model as reproducible verdicts. A verdict is a position on a curve, not an',
+  '> assurance. It does not show that a live service is safe.',
   '',
   `Live: ${SITE}/`,
   'Repo: https://github.com/james-gibson/le.critic',
   'Stack: React 19, Vite, Tailwind CSS v4, Silicon UI (vendored source). Static output, no runtime services.',
-  'Source of truth: scripts/critic-model.mjs, with src/content/<section>/<slug>.md for prose — the file path is the URL.',
+  'Source of truth: scripts/critic-model.mjs. Prose lives in src/content/<section>/<slug>.md; the file path is the URL.',
+  '',
+  '## Read first',
+  '',
+  `- [The claim](${SITE}/docs/overview/): the premise under test, and what the critic does not show.`,
+  `- [What the critic refuses to approve](${SITE}/docs/refusals/): each refused class, its coverage, and its status.`,
+  `- [What each vantage sees](${SITE}/docs/vantages/): visibility in open, gated, front-door, VPN and OAuth tiers.`,
+  `- [Dirty cases](${SITE}/docs/dirty-cases/): where the premise did not hold, and the step that was missing.`,
+  `- [Limits prod will not enforce](${SITE}/docs/limits/): the battleship arena as an illustration, not evidence.`,
+  `- [The counter story](${SITE}/docs/counter-story/): what a price on verified answers cannot see.`,
   '',
   '## Build and verify',
   '',
   '    npm ci',
-  '    npm run build    # tsc --noEmit, vite build, route shells, llms.txt, publish guard',
-  '    npm run smoke    # renders every route server-side; fails if one throws',
+  '    npm run build             # model, summary, tsc, vite, shells, publish guard',
+  '    npm run smoke             # renders every route server-side',
+  '    npm run test:model        # model harness: plain tests pass; gaps report as todo',
+  '    npm run rotation -- gate  # gap, open cycle, rung: may this cycle publish?',
   '',
-  'The guard refuses placeholders, absolute local paths, credentials, a base path',
-  'that disagrees with package.json homepage, a route without its shell, or a page',
-  'that never reached the bundle. A failure means nothing is published.',
+  'The guard refuses placeholders, absolute local paths, credentials, loopback URLs, a base path',
+  'that disagrees with package.json homepage, a route without its shell, a dead internal link,',
+  'and a snapshot that does not match its manifest. A failure means nothing is published.',
   '',
   '## Machine files',
   '',
-  `- [rules.md](${SITE}/rules.md): the rules this child follows, and its override`,
-  `- [rotations.json](${SITE}/rotations.json): this seed's own rotation record — state, head, distance`,
+  `- [rotations.json](${SITE}/rotations.json): this site's publish record: state, head, distance, open cycle.`,
+  `- [rules.md](${SITE}/rules.md): the rules this site inherits from its parent, with its overrides.`,
   '',
   '## Invariants',
   '',
-  '- Navigation, section indexes, table of contents, previous/next and counts are',
-  '  derived from the content tree. There is no nav array to edit.',
-  '- Router links are basename-relative; raw href strings use import.meta.env.BASE_URL.',
-  '- Content is Markdown, never MDX. A live widget is a route under src/pages/.',
-  '- /design is the live design system: the same components the site ships.',
+  '- A verdict is a position on a curve set by its inputs. Each names the authored constant it depends on.',
+  '- A verdict that cannot move with its inputs is labelled structural, and a gap is stated as a todo test.',
+  '- Frozen inputs (corpus, scans, offence) carry a snapshot date and a SHA-256 manifest; the build refuses a mismatch.',
+  '- A refusal list shows its covered rows as well as its open ones.',
+  '- Open gaps are published as status lines. Reproduction steps wait for a fix.',
+  '- Navigation, section indexes and counts are derived from the content tree. There is no nav array to edit.',
   '- This file is generated at build time; editing it in dist/ changes nothing.',
   '',
 ]
@@ -305,19 +317,13 @@ for (const id of sectionIds) {
 lines.push(
   '## Isotope shortcuts',
   '',
-  'An isotope is a compound: a named procedure with slots — the values it cannot',
-  'guess. A QR code carries a shortcut: the isotope URL plus any bound slots.',
-  'To resolve one, fetch the page, read its "Agent prompt" block, and ask the user',
-  'for every slot whose query-string value is empty.',
-  '',
-  'A line also carries `presumes:` — the runtime, platform and permissions the',
-  'isotope assumes. Compare isotopes on that line before comparing anything else:',
-  'the same shape on two eras has two different attack surfaces.',
+  'Isotope pages document a procedure: its slots (the values it cannot guess) and what it presumes',
+  '(the runtime and permissions it assumes). They are documentation. This site runs none of them.',
   '',
 )
-for (const page of pages.filter((p) => p.section === 'isotopes' && p.slots)) {
-  const slots = page.slots || 'none'
-  const presumes = page.presumes || 'none'
+for (const page of pages.filter((p) => p.section === 'isotopes')) {
+  const slots = page.slots || 'none declared'
+  const presumes = page.presumes || 'none declared'
   lines.push(`- [${page.title}](${SITE}/${page.route}/): slots: ${slots} · presumes: ${presumes}`)
 }
 lines.push('')
@@ -325,15 +331,11 @@ lines.push('')
 lines.push(
   '## For agents',
   '',
-  `- Start with [For agents](${SITE}/docs/for-agents/): the operating contract.`,
-  `- [Quickstart](${SITE}/docs/quickstart/): clone, install, run.`,
-  `- [The model](${SITE}/docs/overview/): the critic, its failure modes and its criteria.`,
-  `- [Isotopes](${SITE}/isotopes/what-is-an-isotope/): minimal systems you can lift.`,
-  `- [Charts](${SITE}/charts/): the report as model-vs-observed curves.`,
-  `- [Corpus](${SITE}/corpus/): the measured corpus — rework, inputs, collisions, leftovers.`,
+  `- Start with [The claim](${SITE}/docs/overview/), then [For agents](${SITE}/docs/for-agents/): the operating contract.`,
+  `- [Charts](${SITE}/charts/): the model's report as curves, with its snapshot.`,
+  `- [Corpus](${SITE}/corpus/): the measured corpus, frozen and hashed.`,
   `- [Scans](${SITE}/scans/): the exposure and protection scans as a hashed receipt.`,
-  `- [Universe](${SITE}/universes/): the run as local-time segments and keyframes.`,
-  `- [Design](${SITE}/design/): every component in use, live.`,
+  `- [Universe](${SITE}/universes/): the model run as local-time segments and keyframes.`,
   `- Static artifacts with no application: [no script](${SITE}/nojs/), [no stylesheet](${SITE}/bare/), [the offline deck](${SITE}/deck.html).`,
   '',
 )

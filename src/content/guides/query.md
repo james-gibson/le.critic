@@ -4,7 +4,6 @@ description: Read the committed summary as data — the curves, the verdicts, an
 order: 2
 updated: 2026-11-19
 tags: json, analysis
-seeds: maintainer, packager
 ---
 
 # Query the report
