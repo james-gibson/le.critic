@@ -101,6 +101,12 @@ Feature: Current state and projection
     And a page that quotes the number without a status is a defect
     And /docs/progression is the single ledger of which row is which
 
+  Scenario: A chart states its axis unit
+    Given the page /charts draws a series
+    Then the axis unit is named as imaginary distance, not degrees
+    And the page says 360 is the phase period, not a ceiling on the distance
+    And the page names what wrapping the distance would hide
+
   Scenario: The two new pages are reachable and listed
     Then /docs/progression and /docs/postulates each have a prerendered shell
     And both appear in dist/llms.txt

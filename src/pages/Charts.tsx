@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react'
+import { Link } from 'react-router-dom'
 import { usePageMeta } from '../lib/usePageMeta'
 import charts from '../data/charts.json'
 
@@ -69,6 +70,9 @@ function Drift() {
   return (
     <svg viewBox={`0 0 ${W} ${H}`} className="w-full" role="img" aria-label="Drift over ticks">
       <title>Imaginary drift over ticks, with and without a decay term</title>
+      <text x={PAD.l} y={PAD.t - 5} className="fill-current text-[10px] text-muted">
+        d · distance, not degrees
+      </text>
       <Grid min={0} max={max} ticks={ticks} />
       <line
         x1={PAD.l}
@@ -231,6 +235,11 @@ export function Charts() {
     'The critic report as model-vs-observed curves: drift, threshold, side-channel bleed, and the forced-inclusion canary.',
   )
 
+  const noDecay = charts.drift.noDecay as number[]
+  const crossTick = noDecay.findIndex((v) => v >= charts.drift.ceiling) + 1
+  const peak = Math.max(...noDecay)
+  const degreePerTick = (charts.cadence * 180) / Math.PI
+
   return (
     <div className="mx-auto w-full max-w-6xl px-5 py-14 sm:px-8 sm:py-20">
       <p className="text-xs tracking-[0.18em] text-accent uppercase">The critic report</p>
@@ -248,7 +257,10 @@ export function Charts() {
           anchor {charts.anchor.real}+{charts.anchor.imaginary}i
         </span>
         <span className="rounded-full border border-line px-2.5 py-1 text-muted">
-          cadence {charts.cadence.toFixed(3)} rad/tick
+          cadence {(charts.cadence * 180 / Math.PI).toFixed(1)}°/tick
+        </span>
+        <span className="rounded-full border border-line px-2.5 py-1 text-muted">
+          drift axis is distance, not degrees
         </span>
         <span className="rounded-full border border-line px-2.5 py-1 text-muted">
           {charts.stream.valid + charts.stream.jitter + charts.stream.spoofed + charts.stream.replayed} events
@@ -261,14 +273,14 @@ export function Charts() {
       <div className="mt-8 space-y-6">
         <Figure
           title="Drift, with and without a decay term"
-          note="The ceiling is the declared curve. No-decay drift crosses it — a legitimate marker evicted like a tamper. A decay term saturates below it."
+          note="The axis is accumulated imaginary distance, not a phase angle: 360 is a period, not a ceiling. No-decay drift crosses the declared ceiling at tick 145; a decay term saturates below it."
         >
           <Drift />
         </Figure>
 
         <Figure
           title="The demodulation threshold"
-          note="Each point is drift after 200 ticks at a jitter magnitude. The first point past the ceiling is the threshold — the proof a decay term is required."
+          note="Each point is drift after 200 ticks at a jitter magnitude, on the same distance axis. The first point past the ceiling is the threshold — the proof a decay term is required."
         >
           <Threshold />
         </Figure>
@@ -279,6 +291,32 @@ export function Charts() {
         >
           <Bleed />
         </Figure>
+      </div>
+
+      <div className="mt-10">
+        <h2 className="text-lg font-semibold tracking-tight text-body">Why 360 does not appear</h2>
+        <p className="mt-1 max-w-3xl text-sm leading-6 text-muted">
+          The first two charts draw <strong className="text-body">imaginary distance</strong>{' '}
+          <span className="font-mono">d</span>, the magnitude the rungs are counted in — not the
+          phase angle θ. θ does complete turns: the model advances it {degreePerTick.toFixed(1)}° per
+          tick, about 4,500° (twelve and a half turns) over {charts.drift.ticks} ticks. Plotting it
+          would give a sawtooth of turns, which carries none of the accumulation this report is
+          about.
+        </p>
+        <p className="mt-3 max-w-3xl text-sm leading-6 text-muted">
+          360 is a period, not a ceiling. Wrapping <span className="font-mono">d</span> at a full turn
+          is the aliasing failure that <Link to="/docs/postulates">the failing postulates</Link> names
+          as P4: a burst whose deltas sum to 2π renders as zero drift, and the tamper disappears into
+          a clean sum. The model therefore leaves the distance unbounded and declares a rung ceiling
+          of {charts.drift.ceiling}; the no-decay run crosses it at tick {crossTick} and ends at{' '}
+          {peak.toFixed(2)}, a property of {charts.drift.ticks} ticks at this jitter and not of an
+          angular limit.
+        </p>
+        <p className="mt-3 max-w-3xl text-sm leading-6 text-muted">
+          The only angles in the model are the cadence ({degreePerTick.toFixed(1)}°) and the
+          acceptance window (±{(charts.demodulator.cadenceWindow * 180 / Math.PI).toFixed(1)}°). Both
+          are declared, and neither is plotted.
+        </p>
       </div>
 
       <div className="mt-10">
