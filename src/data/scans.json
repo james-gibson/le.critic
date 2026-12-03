@@ -1,6 +1,6 @@
 {
   "snapshot": "2026-12-02",
-  "sourceHash": "sha256:bdc1408ccd730c60",
+  "sourceHash": "sha256:d7b20a5f83af6477",
   "measure": {
     "dimensions": 8,
     "scale": "0-4",
@@ -212,7 +212,7 @@
     },
     "reading": [
       "no flag came back over the file vector on either peer: gh.run and hurl.run both returned nothing",
-      "the proxy is SSRF: adhd.proxy on :9090 fetched a URL the test owned, so loopback is the only boundary",
+      "the proxy is an open relay by design: adhd.proxy fetched a URL the test owned. The design's protection is cluster rotation, which the binary does not run yet (adhd issue 74), so any local process can drive the surface",
       "the bind is loopback: lsof shows both listeners on the loopback interface; flag-test reported 'wildcard' because its bind_scope reads the wrong field (recorded in kb/OUTSTANDING.md)",
       "the 2026-11-15 offense on a wildcard :7777 bind does not reproduce: no listener is on :7777 today, so that result stands as history, not as a current measurement"
     ]
