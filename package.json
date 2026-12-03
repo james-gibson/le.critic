@@ -23,7 +23,8 @@
     "overflow": "node scripts/overflow.mjs",
     "freshness": "node scripts/freshness.mjs",
     "corpus": "node scripts/ocd-data.mjs",
-    "scans": "node scripts/scan-data.mjs"
+    "scans": "node scripts/scan-data.mjs",
+    "test:model": "node --test 'scripts/test/*.test.mjs'"
   },
   "dependencies": {
     "lucide-react": "^1.72.0",
