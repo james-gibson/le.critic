@@ -18,3 +18,5 @@
 {"event":"rotation","rotation":"r000009","isotope":"rules","subject":"bf8e138856abd7643bd691384e9538ee149bcc2c","gates":["build","smoke","guard"],"at":"2026-12-02T05:43:26.177Z"}
 {"event":"open","isotope":"rules","note":"correct the crawl record","at":"2026-12-02T05:44:39.623Z"}
 {"event":"rotation","rotation":"r000010","isotope":"rules","subject":"3d56ad7e623ccd9d998de4c46a71b6bce84606c1","gates":["build","smoke","guard"],"at":"2026-12-02T05:44:39.671Z"}
+{"event":"open","isotope":"docs","note":"corpus refresh and offence probe","at":"2026-12-03T03:35:25.171Z"}
+{"event":"rotation","rotation":"r000011","isotope":"docs","subject":"58dcb3fd427a4a6c21811c683728ee188003a1d2","gates":["build","smoke","guard"],"at":"2026-12-03T03:35:25.337Z"}
