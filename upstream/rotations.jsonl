@@ -22,3 +22,5 @@
 {"event":"rotation","rotation":"r000011","isotope":"docs","subject":"58dcb3fd427a4a6c21811c683728ee188003a1d2","gates":["build","smoke","guard"],"at":"2026-12-03T03:35:25.337Z"}
 {"event":"open","isotope":"docs","note":"correct the offence reading","at":"2026-12-03T03:40:20.009Z"}
 {"event":"rotation","rotation":"r000012","isotope":"docs","subject":"71d5178b50bb53c9b7a2581eeafdc793645cbdf2","gates":["build","smoke","guard"],"at":"2026-12-03T03:40:20.164Z"}
+{"event":"open","isotope":"docs","note":"site reorganised around the premise and the refusals","at":"2026-12-03T05:22:39.457Z"}
+{"event":"rotation","rotation":"r000013","isotope":"docs","subject":"4f667189edef49ff1dc437f6a8217bc0fdba2a95","gates":["build","smoke","guard"],"at":"2026-12-03T05:22:39.636Z"}
