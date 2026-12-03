@@ -2,7 +2,7 @@
 title: The scan receipt
 description: The exposure and protection scans as a frozen, hashed receipt — the scores, the manifest, and the gate that refuses a hand-edited number.
 order: 7
-updated: 2026-11-27
+updated: 2026-12-02
 tags: scans, exposure, protections, receipt, snapshot
 seeds: maintainer, packager
 ---
@@ -34,8 +34,11 @@ hand-edited score is a claim with no receipt.
 - **The protection board.** 63 rows, 31 enforced / 23 declared / 8 gap / 1 unknown.
   The edge is 5 enforced and 3 gap: bind, token, agreement, border and read-only
   are enforced; rate, attribution and TLS are gaps.
-- **The offence half.** The flag test against the raw wildcard surface: verdict
-  offense, exit 2, a flag recovered through the tool surface.
+- **The offence half.** The flag test against the local adhd on loopback, measured
+  2026-12-02: no file came back over the file vector, and `adhd.proxy` reached a
+  listener the test owned, so the verdict is partial, exit 1. The 2026-11-15 offense
+  on a wildcard `:7777` bind does not reproduce, because nothing is listening there
+  today.
 
 ## Declared scope
 

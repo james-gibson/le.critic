@@ -1,16 +1,16 @@
 {
   "schema": 1,
   "source": "events.jsonl",
-  "total": 1247,
-  "caveat": "cause is read from the correction's own words; 540 events are too terse. The share of base damage is a lower bound, not an estimate.",
+  "total": 1304,
+  "caveat": "cause is read from the correction's own words; 563 events are too terse. The share of base damage is a lower bound, not an estimate.",
   "by_cause": {
-    "unclassified": 540,
-    "isolated": 156,
-    "interface": 138,
-    "base-damage": 132,
-    "syntax": 109,
-    "precision": 63,
-    "environment": 40,
+    "unclassified": 563,
+    "isolated": 162,
+    "interface": 141,
+    "base-damage": 136,
+    "syntax": 122,
+    "precision": 68,
+    "environment": 43,
     "assumption": 35,
     "compile": 22,
     "verification": 12
@@ -31,17 +31,18 @@
     "manage-env": {
       "unclassified": 4,
       "isolated": 1,
-      "base-damage": 4
+      "base-damage": 4,
+      "syntax": 2
     },
     "create-file": {
-      "unclassified": 154,
-      "isolated": 66,
-      "interface": 31,
+      "unclassified": 161,
+      "isolated": 71,
+      "interface": 32,
       "compile": 12,
-      "syntax": 38,
-      "precision": 12,
-      "environment": 13,
-      "base-damage": 32,
+      "syntax": 41,
+      "precision": 13,
+      "environment": 14,
+      "base-damage": 33,
       "verification": 6,
       "assumption": 7
     },
@@ -58,12 +59,12 @@
       "compile": 2
     },
     "edit-file": {
-      "unclassified": 206,
-      "interface": 50,
-      "base-damage": 82,
-      "precision": 40,
-      "environment": 13,
-      "syntax": 34,
+      "unclassified": 213,
+      "interface": 52,
+      "base-damage": 85,
+      "precision": 43,
+      "environment": 15,
+      "syntax": 38,
       "isolated": 63,
       "verification": 4,
       "assumption": 10,
@@ -76,30 +77,31 @@
     },
     "read-git-state": {
       "unclassified": 12,
-      "precision": 2,
+      "precision": 3,
       "assumption": 1,
       "isolated": 1,
       "syntax": 1,
       "interface": 1
     },
     "inspect-file": {
-      "unclassified": 18,
+      "unclassified": 20,
       "assumption": 1,
       "compile": 2,
       "precision": 1,
       "environment": 2,
       "isolated": 1,
-      "syntax": 1,
+      "syntax": 2,
       "interface": 1
     },
     "move-file": {
-      "unclassified": 4
+      "unclassified": 4,
+      "syntax": 1
     },
     "run-verify": {
       "verification": 1,
-      "unclassified": 22,
+      "unclassified": 24,
       "compile": 2,
-      "syntax": 4,
+      "syntax": 5,
       "environment": 4,
       "interface": 12,
       "base-damage": 1,
@@ -108,9 +110,9 @@
       "assumption": 1
     },
     "run-command": {
-      "unclassified": 16,
-      "syntax": 6,
-      "isolated": 7,
+      "unclassified": 19,
+      "syntax": 7,
+      "isolated": 8,
       "interface": 1,
       "base-damage": 2
     },
@@ -126,14 +128,14 @@
     },
     "build-artifact": {
       "base-damage": 3,
-      "unclassified": 4,
+      "unclassified": 5,
       "interface": 1
     },
     "commit-tree": {
       "unclassified": 1
     },
     "search-tree": {
-      "unclassified": 1,
+      "unclassified": 2,
       "environment": 1
     },
     "manage-daemon": {
@@ -141,9 +143,9 @@
     }
   },
   "structural": {
-    "repeated_paths": 154,
-    "events_on_repeated_paths": 435,
-    "repeated_share": 0.349,
+    "repeated_paths": 163,
+    "events_on_repeated_paths": 453,
+    "repeated_share": 0.347,
     "worst": [
       {
         "session": "ses_eccd9e80dffeQz5EzeA9yznwfh",
@@ -172,24 +174,24 @@
       }
     ],
     "cross_target": 49,
-    "cross_target_share": 0.039,
+    "cross_target_share": 0.038,
     "cross_target_by_kind": {
       "revert": 21,
       "verify-repair": 28
     },
-    "back_reference": 312,
-    "back_reference_share": 0.25,
+    "back_reference": 327,
+    "back_reference_share": 0.251,
     "restructure": 64,
-    "restructure_share": 0.051
+    "restructure_share": 0.049
   },
   "base_damage": {
-    "events": 132,
-    "share": 0.106,
+    "events": 136,
+    "share": 0.104,
     "by_atom": {
       "manage-env": 4,
-      "create-file": 32,
+      "create-file": 33,
       "call-mcp-tool": 7,
-      "edit-file": 82,
+      "edit-file": 85,
       "run-verify": 1,
       "run-command": 2,
       "open-ticket": 1,

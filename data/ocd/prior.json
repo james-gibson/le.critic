@@ -1,106 +1,106 @@
 {
   "schema": 1,
   "source": "~/.local/share/opencode/opencode.db",
-  "sessions": 240,
-  "first_touches": 5281,
+  "sessions": 255,
+  "first_touches": 5726,
   "provenance": {
     "named": {
-      "touches": 274,
-      "share": 0.052,
-      "failed": 2,
-      "fail_rate": 0.0073
+      "touches": 291,
+      "share": 0.051,
+      "failed": 3,
+      "fail_rate": 0.0103
     },
     "search": {
-      "touches": 1958,
-      "share": 0.371,
-      "failed": 21,
-      "fail_rate": 0.0107
+      "touches": 2104,
+      "share": 0.367,
+      "failed": 23,
+      "fail_rate": 0.0109
     },
     "tool": {
-      "touches": 473,
-      "share": 0.09,
+      "touches": 493,
+      "share": 0.086,
       "failed": 6,
-      "fail_rate": 0.0127
+      "fail_rate": 0.0122
     },
     "infer": {
-      "touches": 2576,
-      "share": 0.488,
-      "failed": 25,
-      "fail_rate": 0.0097
+      "touches": 2838,
+      "share": 0.496,
+      "failed": 28,
+      "fail_rate": 0.0099
     }
   },
   "fail_by_tool": {
     "named": {
       "read": {
-        "touches": 247,
-        "fail_rate": 0.004
+        "touches": 255,
+        "fail_rate": 0.0078
       },
       "edit": {
         "touches": 5,
         "fail_rate": 0.2
       },
       "write": {
-        "touches": 22,
+        "touches": 31,
         "fail_rate": 0.0
       }
     },
     "search": {
       "read": {
-        "touches": 1240,
-        "fail_rate": 0.0032
+        "touches": 1330,
+        "fail_rate": 0.003
       },
       "edit": {
-        "touches": 477,
-        "fail_rate": 0.0335
+        "touches": 512,
+        "fail_rate": 0.0352
       },
       "write": {
-        "touches": 241,
-        "fail_rate": 0.0041
+        "touches": 262,
+        "fail_rate": 0.0038
       }
     },
     "tool": {
       "read": {
-        "touches": 272,
-        "fail_rate": 0.011
+        "touches": 278,
+        "fail_rate": 0.0108
       },
       "edit": {
-        "touches": 77,
-        "fail_rate": 0.039
+        "touches": 80,
+        "fail_rate": 0.0375
       },
       "write": {
-        "touches": 124,
+        "touches": 135,
         "fail_rate": 0.0
       }
     },
     "infer": {
       "read": {
-        "touches": 589,
-        "fail_rate": 0.0272
+        "touches": 647,
+        "fail_rate": 0.0263
       },
       "edit": {
-        "touches": 78,
-        "fail_rate": 0.0641
+        "touches": 94,
+        "fail_rate": 0.0745
       },
       "write": {
-        "touches": 1909,
-        "fail_rate": 0.0021
+        "touches": 2097,
+        "fail_rate": 0.0019
       }
     }
   },
   "synapse": {
-    "calls": 2420,
-    "sessions": 121,
-    "session_share": 0.504,
-    "text_shaped_calls": 1017,
+    "calls": 2517,
+    "sessions": 127,
+    "session_share": 0.498,
+    "text_shaped_calls": 1022,
     "structure_shaped_calls": 88,
-    "structure_share_of_synapse": 0.036,
+    "structure_share_of_synapse": 0.035,
     "sessions_using_structure": 21,
-    "sessions_with_both_search_and_synapse": 115,
-    "synapse_first_share": 0.243,
-    "searches_per_100_calls_with": 23.7,
-    "searches_per_100_calls_without": 21.5,
-    "infer_fail_with": 0.0107,
-    "infer_fail_without": 0.0065
+    "sessions_with_both_search_and_synapse": 121,
+    "synapse_first_share": 0.231,
+    "searches_per_100_calls_with": 24.0,
+    "searches_per_100_calls_without": 21.9,
+    "infer_fail_with": 0.011,
+    "infer_fail_without": 0.0066
   },
   "method": {
     "named": "the path or its basename appears in the prompt (system + user) before the touch",

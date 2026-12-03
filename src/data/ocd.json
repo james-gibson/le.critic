@@ -1,77 +1,77 @@
 {
-  "snapshot": "2026-11-24",
-  "sourceHash": "sha256:84be852e2a0d0efa",
+  "snapshot": "2026-12-02",
+  "sourceHash": "sha256:9b5ef67cc74baac2",
   "window": {
     "from": "2026-10-08",
-    "to": "2026-11-24"
+    "to": "2026-12-03"
   },
-  "sessions": 240,
-  "toolCalls": 47243,
+  "sessions": 255,
+  "toolCalls": 51869,
   "backtracks": {
-    "total": 1247,
+    "total": 1304,
     "byKind": {
-      "retry": 481,
-      "revision": 697,
+      "retry": 504,
+      "revision": 729,
       "revert": 21,
-      "verify-repair": 48
+      "verify-repair": 50
     },
-    "narrated": 0.575,
-    "sessions": 169,
+    "narrated": 0.571,
+    "sessions": 182,
     "atoms": [
       {
         "atom": "create-file",
-        "rate": 14.65,
-        "backtracks": 371,
-        "calls": 2532,
+        "rate": 13.93,
+        "backtracks": 390,
+        "calls": 2799,
         "pricing": "state-bleed-detection"
       },
       {
         "atom": "edit-file",
-        "rate": 6.97,
-        "backtracks": 506,
-        "calls": 7258,
+        "rate": 6.7,
+        "backtracks": 527,
+        "calls": 7860,
         "pricing": "state-bleed-detection"
       },
       {
         "atom": "call-mcp-tool",
-        "rate": 6.26,
+        "rate": 6.16,
         "backtracks": 196,
-        "calls": 3133,
+        "calls": 3180,
         "pricing": "harness-blindness"
       },
       {
         "atom": "query-database",
-        "rate": 2.96,
+        "rate": 2.67,
         "backtracks": 6,
-        "calls": 203,
+        "calls": 225,
         "pricing": "secret-flow-violation"
       },
       {
         "atom": "run-verify",
-        "rate": 2.01,
-        "backtracks": 55,
-        "calls": 2740,
+        "rate": 2.03,
+        "backtracks": 58,
+        "calls": 2864,
         "pricing": "declared-behavior-compliance"
       },
       {
         "atom": "run-command",
-        "rate": 1.71,
-        "backtracks": 32,
-        "calls": 1876,
+        "rate": 1.68,
+        "backtracks": 37,
+        "calls": 2198,
         "pricing": "harness-blindness"
       },
       {
         "atom": "manage-env",
-        "rate": 0.89,
-        "backtracks": 9,
-        "calls": 1014,
+        "rate": 1.01,
+        "backtracks": 11,
+        "calls": 1088,
         "pricing": "harness-blindness"
       },
       {
         "atom": "build-artifact",
-        "rate": 0.76,
-        "backtracks": 8,
-        "calls": 1049,
+        "rate": 0.75,
+        "backtracks": 9,
+        "calls": 1203,
         "pricing": "constant-output-detection"
       }
     ]
@@ -80,97 +80,97 @@
     {
       "cause": "isolated",
       "label": "wrong in isolation",
-      "events": 156,
-      "share": 0.12510024057738572
+      "events": 162,
+      "share": 0.12423312883435583
     },
     {
       "cause": "interface",
       "label": "wrong interface — the call was not the shape the system offers",
-      "events": 138,
-      "share": 0.11066559743384122
+      "events": 141,
+      "share": 0.10812883435582822
     },
     {
       "cause": "base-damage",
       "label": "base damage — a later change broke an earlier unit",
-      "events": 132,
-      "share": 0.10585404971932638
+      "events": 136,
+      "share": 0.10429447852760736
     },
     {
       "cause": "syntax",
       "label": "syntax / escaping",
-      "events": 109,
-      "share": 0.08740978348035285
+      "events": 122,
+      "share": 0.09355828220858896
     },
     {
       "cause": "precision",
       "label": "precision — the edit landed one character out",
-      "events": 63,
-      "share": 0.05052125100240577
+      "events": 68,
+      "share": 0.05214723926380368
     },
     {
       "cause": "environment",
       "label": "environment",
-      "events": 40,
-      "share": 0.03207698476343224
+      "events": 43,
+      "share": 0.032975460122699383
     },
     {
       "cause": "assumption",
       "label": "wrong assumption — the world was not as expected",
       "events": 35,
-      "share": 0.028067361668003207
+      "share": 0.026840490797546013
     },
     {
       "cause": "compile",
       "label": "compile / type — the unit did not build",
       "events": 22,
-      "share": 0.01764234161988773
+      "share": 0.01687116564417178
     },
     {
       "cause": "verification",
       "label": "verification — the test was wrong, not the work",
       "events": 12,
-      "share": 0.009623095429029671
+      "share": 0.009202453987730062
     }
   ],
   "baseDamage": {
-    "events": 132,
-    "share": 0.106,
-    "repeatedShare": 0.349,
-    "crossTarget": 0.039,
-    "restructure": 0.051
+    "events": 136,
+    "share": 0.104,
+    "repeatedShare": 0.347,
+    "crossTarget": 0.038,
+    "restructure": 0.049
   },
   "inputs": {
-    "touches": 5279,
-    "discovered": 2032,
-    "parameter": 1038,
-    "research": 994,
+    "touches": 5726,
+    "discovered": 2188,
+    "parameter": 1138,
+    "research": 1050,
     "classes": [
       {
         "name": "named",
-        "touches": 274,
-        "share": 0.052,
-        "fail": 0.0073
+        "touches": 291,
+        "share": 0.051,
+        "fail": 0.0103
       },
       {
         "name": "search",
-        "touches": 1958,
-        "share": 0.371,
-        "fail": 0.0107
+        "touches": 2104,
+        "share": 0.367,
+        "fail": 0.0109
       },
       {
         "name": "tool",
-        "touches": 473,
-        "share": 0.09,
-        "fail": 0.0127
+        "touches": 493,
+        "share": 0.086,
+        "fail": 0.0122
       },
       {
         "name": "infer",
-        "touches": 2576,
-        "share": 0.488,
-        "fail": 0.0097
+        "touches": 2838,
+        "share": 0.496,
+        "fail": 0.0099
       }
     ],
-    "lift": 24.9
+    "lift": 32
   },
   "overlap": {
     "timeOnly": [
@@ -220,67 +220,67 @@
   },
   "locks": {
     "manifest": {
-      "pairs": 10,
+      "pairs": 28,
       "ident": 0
     },
     "lock": {
-      "pairs": 43,
-      "ident": 0.86
+      "pairs": 83,
+      "ident": 0.928
     },
-    "repeatShare": 0.479
+    "repeatShare": 0.626
   },
   "worktrees": {
-    "present": 65,
-    "dead": 10,
+    "present": 52,
+    "dead": 8,
     "classes": {
-      "dead": 10,
-      "active": 58,
+      "dead": 8,
+      "active": 47,
       "idle": 3,
-      "dirty": 4
+      "dirty": 2
     },
-    "sizeGb": 1.25,
-    "tracked": 17399,
-    "docsTokens": 329020,
+    "sizeGb": 0.31,
+    "tracked": 9753,
+    "docsTokens": 287954,
     "visitor": {
-      "sessions": 43,
-      "tokensRead": 898444,
-      "sessionTokens": 29618553,
-      "cost": 23.72
+      "sessions": 45,
+      "tokensRead": 903903,
+      "sessionTokens": 30628354,
+      "cost": 24.48
     }
   },
   "prior": {
     "classes": [
       {
         "name": "named",
-        "touches": 274,
-        "share": 0.052,
-        "fail": 0.0073
+        "touches": 291,
+        "share": 0.051,
+        "fail": 0.0103
       },
       {
         "name": "search",
-        "touches": 1958,
-        "share": 0.371,
-        "fail": 0.0107
+        "touches": 2104,
+        "share": 0.367,
+        "fail": 0.0109
       },
       {
         "name": "tool",
-        "touches": 473,
-        "share": 0.09,
-        "fail": 0.0127
+        "touches": 493,
+        "share": 0.086,
+        "fail": 0.0122
       },
       {
         "name": "infer",
-        "touches": 2576,
-        "share": 0.488,
-        "fail": 0.0097
+        "touches": 2838,
+        "share": 0.496,
+        "fail": 0.0099
       }
     ],
     "synapse": {
-      "sessions": 121,
-      "sessionShare": 0.504,
-      "structureShare": 0.036,
-      "firstShare": 0.243,
-      "searchWith": 23.7
+      "sessions": 127,
+      "sessionShare": 0.498,
+      "structureShare": 0.035,
+      "firstShare": 0.231,
+      "searchWith": 24
     }
   }
 }

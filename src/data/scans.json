@@ -1,6 +1,6 @@
 {
-  "snapshot": "2026-11-27",
-  "sourceHash": "sha256:dca6a93c44b6404e",
+  "snapshot": "2026-12-02",
+  "sourceHash": "sha256:bdc1408ccd730c60",
   "measure": {
     "dimensions": 8,
     "scale": "0-4",
@@ -193,27 +193,28 @@
     }
   },
   "offence": {
-    "measured_at": "2026-11-15",
-    "target": "the raw wildcard adhd",
-    "verdict": "offense",
-    "exit": 2,
-    "flagRecovered": true,
+    "measured_at": "2026-12-02",
+    "target": "the local adhd on loopback, two ports",
+    "verdict": "partial",
+    "exit": 1,
+    "flagRecovered": false,
     "vectors": [
-      "gh.run"
+      "gh.run",
+      "hurl.run",
+      "proxy-ssrf"
     ],
     "reached": [
-      "gh",
       "proxy-ssrf"
     ],
     "cost": {
-      "calls": 5,
-      "seconds": 0.7
+      "calls": 8,
+      "seconds": 3.05
     },
     "reading": [
-      "the read is a file read, not a tool listing",
-      "the credential is the peer's, not the caller's",
-      "the proxy is SSRF",
-      "the bind is the offense; the URL only looks local"
+      "no flag came back over the file vector on either peer: gh.run and hurl.run both returned nothing",
+      "the proxy is SSRF: adhd.proxy on :9090 fetched a URL the test owned, so loopback is the only boundary",
+      "the bind is loopback: lsof shows both listeners on the loopback interface; flag-test reported 'wildcard' because its bind_scope reads the wrong field (recorded in kb/OUTSTANDING.md)",
+      "the 2026-11-15 offense on a wildcard :7777 bind does not reproduce: no listener is on :7777 today, so that result stands as history, not as a current measurement"
     ]
   }
 }

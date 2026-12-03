@@ -59,10 +59,12 @@ the nearest thing to a like-for-like "same tools, no wildcard" reading.
    agreement, signed border, read-only wire; gaps: rate, attribution, TLS. Those
    three gaps are why the front is loopback-only today. A defence that hid them
    would be a green majority, not a defence.
-5. **The offence half agrees.** The flag test recovers a flag from the raw
-   wildcard surface and names the bind as the offence. On the stack, the
-   destination has no exec and no credential, so the same path has no tool to
-   run. That is the claim made checkable, not asserted.
+5. **The offence half is only partly reproduced.** The 2026-11-15 flag test
+   recovered a file through a wildcard bind on `:7777`. No listener is on that
+   port today, so the result is history, not a current measurement. The
+   2026-12-02 run against the loopback adhd recovers no file but reaches the
+   `adhd.proxy` SSRF, which is a partial verdict. The exposure score rests on the
+   rubric. The offence half is not re-proven on the stack.
 
 ## The stack, layer by layer
 
@@ -118,7 +120,8 @@ This conclusion changes if:
 - the measure: the exposure rubric and its vectors, including the new edge;
 - the flows: the admission triangle (session → surface → authority) and the
   signed border;
-- the offence: the flag test that recovers a file through the raw surface;
+- the offence: the flag test, run 2026-12-02 against loopback and recorded in
+  the receipt, with the 2026-11-15 wildcard run kept as history;
 - the board: the protection rows for the edge, five enforced and three gap;
 - the receipt: [/scans](/scans) states its snapshot and source hash, and the
   build refuses a snapshot that does not match its manifest.
