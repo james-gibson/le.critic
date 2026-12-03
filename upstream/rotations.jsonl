@@ -26,3 +26,5 @@
 {"event":"rotation","rotation":"r000013","isotope":"docs","subject":"4f667189edef49ff1dc437f6a8217bc0fdba2a95","gates":["build","smoke","guard"],"at":"2026-12-03T05:22:39.636Z"}
 {"event":"open","isotope":"docs","note":"clean seed copies, own llms.txt, narrowed claims","at":"2026-12-03T05:31:15.756Z"}
 {"event":"rotation","rotation":"r000014","isotope":"docs","subject":"d938e5ea684bd612ecf793d09edad504735786a4","gates":["build","smoke","guard"],"at":"2026-12-03T05:31:15.908Z"}
+{"event":"open","isotope":"docs","note":"current state vs projection: status columns, failing postulates, node-count tiers","at":"2026-12-03T21:50:33.166Z"}
+{"event":"rotation","rotation":"r000015","isotope":"docs","subject":"1172b7e1df33d012f9b75152004db52776cb0f70","gates":["build","smoke","guard"],"at":"2026-12-03T21:50:33.309Z"}
