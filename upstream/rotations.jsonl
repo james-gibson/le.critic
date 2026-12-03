@@ -28,3 +28,5 @@
 {"event":"rotation","rotation":"r000014","isotope":"docs","subject":"d938e5ea684bd612ecf793d09edad504735786a4","gates":["build","smoke","guard"],"at":"2026-12-03T05:31:15.908Z"}
 {"event":"open","isotope":"docs","note":"current state vs projection: status columns, failing postulates, node-count tiers","at":"2026-12-03T21:50:33.166Z"}
 {"event":"rotation","rotation":"r000015","isotope":"docs","subject":"1172b7e1df33d012f9b75152004db52776cb0f70","gates":["build","smoke","guard"],"at":"2026-12-03T21:50:33.309Z"}
+{"event":"open","isotope":"docs","note":"charts: the axis is distance, not degrees","at":"2026-12-03T22:19:10.148Z"}
+{"event":"rotation","rotation":"r000016","isotope":"docs","subject":"418524bb2f559ea3cabbaa62d020f1ec83f9236b","gates":["build","smoke","guard"],"at":"2026-12-03T22:19:10.307Z"}
