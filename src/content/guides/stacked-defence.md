@@ -23,19 +23,26 @@ The scans score that position. Two measurements, both named in *Reproduce*:
 
 ## The scores
 
-| surface | what it is | ERI | network | local/supply |
-| --- | --- | --- | --- | --- |
-| raw wildcard edge | the fleet as it stood: wildcard adhd + registry | **78** | 83 | 75 |
-| uvx / npx launchers | a fetched MCP server, stdio, no listeners | 41–44 | 17 | 55–60 |
-| wildcards-closed projection | the raw edge on loopback, exec kept | 44 | 8 | 65 |
-| **stacked edge, loopback** | the front on 8443 + the read-only MCP on 8090 | **19** | 25 | 15 |
-| **stacked edge, WAN-widened** | the same stack with the bind widened | **25** | 42 | 15 |
-| read-only MCP alone | the destination half | 13 | 17 | 10 |
+| surface | what it is | ERI | status | network | local/supply |
+| --- | --- | --- | --- | --- | --- |
+| raw wildcard edge | the fleet as it stood: wildcard adhd + registry | **78** | measured, 2026-11-27 | 83 | 75 |
+| uvx / npx launchers | a fetched MCP server, stdio, no listeners | 41–44 | measured, 2026-11-27 | 17 | 55–60 |
+| wildcards-closed projection | the raw edge on loopback, exec kept | 44 | **projection** | 8 | 65 |
+| **stacked edge, loopback** | the front on 8443 + the read-only MCP on 8090 | **19** | measured, 2026-11-27 | 25 | 15 |
+| **stacked edge, WAN-widened** | the same stack with the bind widened | **25** | **projection** | 42 | 15 |
+| read-only MCP alone | the destination half | 13 | measured, 2026-11-27 | 17 | 10 |
 
 The row that matters is the fourth: the stack is **below every launcher**, and it
 is below the projection that assumed the same tools with the wildcard closed. The
 projection was 44 because it kept the exec surface. The stack has no exec surface
 to keep: the agreed destination is read-only.
+
+The status column is the scope, and it keeps two current numbers apart. **78** is
+the fleet as it is deployed today; **19** is the stack when a caller uses the
+ingress. Both are measured and neither replaces the other — the fleet does not
+drop because the ingress exists. The 25 and the 44 are projections: each changes
+one input on a measured row and runs nothing. [Current state and
+projection](/docs/progression) is the full ledger of which row is which.
 
 The stacked edge is a separate deployment, not the old fleet with a flag flipped.
 The comparison is of architectures, which is why the projection row exists — it is
@@ -97,7 +104,8 @@ turning one down drops the position, and does not flip a flag labelled safe.
 - One host, one moment. The rubric is ordinal with equal weights; a different
   weight moves the number, not the direction.
 - The WAN-widened row is a projection of the same stack with the bind changed. It
-  is not a measurement of a live WAN deployment.
+  is not a measurement of a live WAN deployment, and 25 is a floor: no TLS, rate or
+  attribution row moves with it.
 - The scores measure surfaces. They do not prove the absence of a bug, and a
   missing fact is `unknown`, never green.
 - The protection rows resolve against the local code; a separate repository id is

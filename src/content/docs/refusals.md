@@ -18,6 +18,7 @@ the same fake argument as one that hides its gaps.
 | a method name as declaration | the protection catalogue separates `declared` from `enforced` | the catalogue rows; the resolver downgrades an enforced claim it cannot verify | partial: the cluster certification is a fixture, not a live check |
 | a credential as hazard information | the publish guard refuses credential-shaped strings and loopback URLs | the guard's leak sections | covered by the guard; not yet tested with seeded faults |
 | a retry after a single-use alarm | the consumption filter in the cluster design | the design text; no test in this repository | open here; designed in the cluster |
+| a projection quoted as a measurement | every score row carries a status — measured, projection, or history | the status column on [current state and projection](/docs/progression), and the snapshot stamps the build refuses without | covered for the scored surfaces; not enforced for a number quoted in prose |
 | elevation without a scenario | none in this repository | the rung-6 certification for one cluster member rests on a fixture, while the same record shows its registry as unreachable | **present**: the one instance the critic names |
 
 ## The instance we name

@@ -33,6 +33,14 @@ not a guarantee. Two things follow:
 - **Some verdicts cannot move yet.** The critic's own test harness marks those as open. A verdict that
   cannot move is structural, and the page says so.
 
+## A number carries its status
+
+A measurement, a projection, and the history of one are three different claims. Every score row on
+this site says which it is, and a projection names the one input it changed. [Current state and
+projection](/docs/progression) keeps them in one table, including the one number that is quoted
+without a receipt. [The failing postulates](/docs/postulates) applies the same discipline before a
+test exists: the curve a claim predicts, marked projected until the model can print a verdict.
+
 ## What the critic does not show
 
 - It does not show that a live service is safe. It models a stream, and the only live-surface measurement is one probe.

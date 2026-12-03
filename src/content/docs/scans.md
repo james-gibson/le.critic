@@ -37,7 +37,26 @@ hand-edited score is a claim with no receipt.
   2026-12-02: no file came back over the file vector, and `adhd.proxy` reached a
   listener the test owned, so the verdict is partial, exit 1. The 2026-11-15 offense
   on a wildcard `:7777` bind does not reproduce, because nothing is listening there
-  today.
+  today; it is **history**, not a current score.
+
+## Status of each row
+
+| surface | ERI | status |
+| --- | --- | --- |
+| raw wildcard edge | 78 | measured, 2026-11-27 |
+| uvx fetch | 44 | measured, 2026-11-27 |
+| uvx git | 41 | measured, 2026-11-27 |
+| npx filesystem | 44 | measured, 2026-11-27 |
+| wildcards-closed projection | 44 | **projection** |
+| stacked edge, loopback | 19 | measured, 2026-11-27 |
+| stacked edge, WAN-widened | 25 | **projection** |
+| read-only MCP alone | 13 | measured, 2026-11-27 |
+
+A row is a measurement, a projection or history, and the third column is part of the score. The
+19 is the stack on loopback as it was measured; the 25 is the same stack with the bind changed,
+which no receipt covers. The 78 is still the fleet's number today, because the raw listeners have
+not closed. [Current state and projection](/docs/progression) keeps every row, and the one number
+that is quoted without a receipt, in one place.
 
 ## Declared scope
 

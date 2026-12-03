@@ -29,8 +29,8 @@ authorisation server, and holds no credentials. Where the cluster design relies 
 
 Use one if it does what you need. This critic does not claim to be better than a vendor. It claims only that
 its own verdicts are checkable: each one names its inputs, its snapshot, and the test that could fail. The
-ledger is public. At the time of writing it records 13 publish rotations, the head is `r000013`, the distance
-is zero, and it lists no departures. That is a record of this site's publishing, not evidence that any service
+ledger is public. At the time of writing it records 14 publish rotations, the head is `r000014`, the distance
+is 0/80, and it lists no departures. That is a record of this site's publishing, not evidence that any service
 is safe. The [counter story](/docs/counter-story) page compares what a price on verified answers can and cannot
 see.
 

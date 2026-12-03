@@ -45,7 +45,7 @@ prevents:
 - **The claims stay checkable** — the satire pages still carry no stylesheet or script, the deck
   carries no script and a dated commit, there is exactly one agent door, the sitemap lists every
   route and the AI catalog lists `llms.txt`, the feed lists every page, `rules.md` defines
-  `RULES-01`–`RULES-09`, and the published rotation record matches the ledger.
+  `RULES-01`–`RULES-10`, and the published rotation record matches the ledger.
 - **The artifact stays small** — `dist/` under the 8MB budget, so a page is never a download.
 
 The guard is the gate (RULES-05): it fails the build rather than warning, because a weakened check

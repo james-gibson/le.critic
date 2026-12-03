@@ -11,10 +11,27 @@ const STATUS_TONE: Record<string, string> = {
 
 const STATUSES = ['enforced', 'declared', 'gap', 'unknown'] as const
 
+const SURFACE_STATUS: Record<string, 'measured' | 'projection' | 'history'> = {
+  'raw-wildcard-edge': 'measured',
+  'uvx-fetch': 'measured',
+  'uvx-git': 'measured',
+  'npx-filesystem': 'measured',
+  'wildcards-closed': 'projection',
+  'stacked-loopback': 'measured',
+  'stacked-wan': 'projection',
+  'readonly-mcp': 'measured',
+}
+
+const SURFACE_STATUS_TONE: Record<string, string> = {
+  measured: 'text-accent',
+  projection: 'text-series-2',
+  history: 'text-muted',
+}
+
 export function Scans() {
   usePageMeta(
     'Scans',
-    'The exposure and protection scans as a hashed receipt: the wildcard edge at 78, the stacked edge at 19-25, and the mix of enforced and gap layers.',
+    'The exposure and protection scans as a hashed receipt: the wildcard edge at 78, the stacked edge at 19-25, each row marked measured, projection or history.',
   )
 
   const { snapshot, sourceHash, measure, surfaces, protections, offence } = scans
@@ -48,19 +65,28 @@ export function Scans() {
       <section className="mt-10 rounded-2xl border border-line bg-surface p-5 sm:p-6">
         <h2 className="text-lg font-semibold tracking-tight text-body">The exposure rubric</h2>
         <p className="mt-1 text-sm text-muted">
-          Higher is more exposed. The stacked rows are the layered design; the projection row is
-          the nearest like-for-like “same tools, no wildcard” reading.
+          Higher is more exposed. Each row carries its status: measured, a projection of a measured
+          row with one input changed, or history. The 44 and the 25 are projections; the 78 and the
+          19 describe different surfaces and are both current.
         </p>
         <ul className="mt-5 divide-y divide-line">
           {surfaces.map((surface) => {
             const isStacked = stacked.has(surface.id)
+            const status = SURFACE_STATUS[surface.id] ?? 'history'
             return (
               <li key={surface.id} className="py-3 first:pt-0 last:pb-0">
                 <div className="flex flex-wrap items-baseline justify-between gap-2">
                   <span className={`font-medium ${isStacked ? 'text-accent' : 'text-body'}`}>
                     {surface.label}
                   </span>
-                  <span className="font-mono text-sm text-body">ERI {surface.eri}</span>
+                  <span className="flex items-baseline gap-3">
+                    <span
+                      className={`rounded-full border border-line px-2 py-0.5 font-mono text-[10px] tracking-wide uppercase ${SURFACE_STATUS_TONE[status]}`}
+                    >
+                      {status}
+                    </span>
+                    <span className="font-mono text-sm text-body">ERI {surface.eri}</span>
+                  </span>
                 </div>
                 <div className="mt-1 flex flex-wrap gap-x-4 gap-y-1 text-xs text-muted">
                   <span>network {surface.network}</span>

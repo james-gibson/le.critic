@@ -17,6 +17,8 @@ prose in `src/content/` explains it.
 - `scripts/chart-data.mjs` → `src/data/charts.json`; `scripts/universe-data.mjs` →
   `src/universes/critic.ts`. Both are generated, never hand-edited.
 - A verdict is a **spectrum**: `pass` / `drift` / `violation`. Never collapse it to a boolean.
+- A score row carries its **status**: `measured`, `projection`, or `history`. Never quote a
+  projection as a measurement; `/docs/progression` is the ledger of which row is which.
 - The **freshness gate** (`scripts/freshness.mjs`) refuses a build whose charts page does not state
   its snapshot. Edit the model, then `npm run build` — do not edit the summary by hand.
 
