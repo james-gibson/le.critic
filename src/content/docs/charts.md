@@ -2,8 +2,8 @@
 title: How the charts are built
 description: A build-time summary derived from the model, hand-drawn SVG, and no chart library at runtime.
 order: 3
-updated: 2026-11-19
-tags: charts, svg, build
+updated: 2026-12-03
+tags: charts, svg, build, controls
 ---
 
 # How the charts are built
@@ -26,7 +26,29 @@ a declared curve, a measured curve, and the gap:
 - **Bleed** — resolution and the primary metric over dose. The primary stays flat while resolution
   falls; the gap is the silent bleed.
 
-The verdict table is the eight outcomes, and the canary is the strip/forward/fresh triple.
+The verdict table is the eight outcomes, each scored twice, and the canary is the strip, replay and
+stale triple.
+
+## Two columns, one model
+
+Every mode is scored on two streams. **Undefended** applies no control. **Controlled** applies the
+parameter the research supports, and the verdict is still computed from the series — no verdict is
+written by hand, and setting a control back to its undefended value returns the baseline row.
+
+| control | value | modes | what it changes |
+| --- | --- | --- | --- |
+| decay | 0.05 | FM1, VC2 | a tracking term on the accumulated drift |
+| conflate | 0 | FM2 | a parser that keeps NULL, NOT_NULL and ZERO apart |
+| claimant spend | 4 | FM4 | the ceiling split across claimants |
+| rotation period | 0 | FM1, VC2 | a period that resets the accumulator; accepted, not applied in this run |
+
+Seven of the eight move. FM3 does not: the model has no control for a resolution that falls while
+the primary metric stays flat, so it stays a violation. That residual is the point — a table where
+every row is green would be a claim the model cannot support.
+
+The rotation period is the one control the published run leaves at zero. With a period of five
+ticks the same seed peaks at 12.1 instead of crossing the ceiling, so the model can show the effect
+and this run does not take credit for it.
 
 ## Why the score never approaches 360
 

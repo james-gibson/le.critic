@@ -170,30 +170,32 @@ function Bleed() {
 }
 
 function VerdictTable() {
-  const v = charts.verdicts as Record<string, Verdict>
-  const rows = [
-    ['FM1', 'jitter-vs-tampering', v.fm1],
-    ['FM2', 'tri-state collapse', v.fm2],
-    ['FM3', 'side-channel bleed', v.fm3],
-    ['FM4', 'sybil flood', v.fm4],
-    ['VC1', 'separability', v.vc1],
-    ['VC2', 'threshold', v.vc2],
-    ['VC3', 'projection fidelity', v.vc3],
-    ['VC4', 'forced-inclusion canary', v.vc4],
+  const baseline = charts.verdicts.baseline as Record<string, Verdict>
+  const defended = charts.verdicts.defended as Record<string, Verdict>
+  const rows: Array<[string, string, string]> = [
+    ['FM1', 'jitter-vs-tampering', 'fm1'],
+    ['FM2', 'tri-state collapse', 'fm2'],
+    ['FM3', 'side-channel bleed', 'fm3'],
+    ['FM4', 'sybil flood', 'fm4'],
+    ['VC1', 'separability', 'vc1'],
+    ['VC2', 'threshold', 'vc2'],
+    ['VC3', 'projection fidelity', 'vc3'],
+    ['VC4', 'forced-inclusion canary', 'vc4'],
   ]
   const cls: Record<string, string> = { violation: 'text-series-2', drift: 'text-muted', pass: 'text-series-1' }
   return (
     <div className="overflow-x-auto rounded-xl border border-line">
       <table>
         <thead>
-          <tr><th>id</th><th>mode</th><th>verdict</th></tr>
+          <tr><th>id</th><th>mode</th><th>undefended</th><th>controlled</th></tr>
         </thead>
         <tbody>
-          {rows.map(([id, name, verdict]) => (
+          {rows.map(([id, name, key]) => (
             <tr key={id}>
               <td className="font-mono">{id}</td>
               <td>{name}</td>
-              <td className={cls[verdict]}>{verdict}</td>
+              <td className={cls[baseline[key]]}>{baseline[key]}</td>
+              <td className={cls[defended[key]]}>{defended[key]}</td>
             </tr>
           ))}
         </tbody>
@@ -204,23 +206,28 @@ function VerdictTable() {
 
 function Canary() {
   const c = charts.canary
+  const b = c.baseline
   const rows = [
-    ['strip', 'red drops the canary', c.stripRefused],
-    ['forward (plain)', 'red forwards a stale canary', c.forwardCaughtPlain],
-    ['forward (fresh)', 'a freshness marker rejects it', c.forwardCaughtFresh],
+    ['strip', 'red drops the canary', b.stripRefused, c.stripRefused],
+    ['replay', 'red re-sends a canary already used', b.forwardCaughtPlain, c.forwardCaughtPlain],
+    ['stale', 'red forwards a canary with fresh false', b.forwardCaughtFresh, c.forwardCaughtFresh],
   ]
+  const mark = (caught: boolean) => (
+    <td className={caught ? 'text-series-1' : 'text-series-2'}>{caught ? 'yes' : 'no'}</td>
+  )
   return (
     <div className="overflow-x-auto rounded-xl border border-line">
       <table>
         <thead>
-          <tr><th>attack</th><th>what happens</th><th>caught</th></tr>
+          <tr><th>check</th><th>what it tests</th><th>trusting gate</th><th>verifying gate</th></tr>
         </thead>
         <tbody>
-          {rows.map(([name, what, caught]) => (
+          {rows.map(([name, what, trusting, verifying]) => (
             <tr key={String(name)}>
               <td className="font-mono">{name}</td>
               <td>{what}</td>
-              <td className={caught ? 'text-series-1' : 'text-series-2'}>{caught ? 'yes' : 'no'}</td>
+              {mark(Boolean(trusting))}
+              {mark(Boolean(verifying))}
             </tr>
           ))}
         </tbody>
@@ -321,23 +328,77 @@ export function Charts() {
 
       <div className="mt-10">
         <h2 className="text-lg font-semibold tracking-tight text-body">The verdicts</h2>
-        <p className="mt-1 text-sm text-muted">
-          Eight outcomes, each a spectrum: violation (broke), drift (at risk), pass (held).
+        <p className="mt-1 max-w-3xl text-sm leading-6 text-muted">
+          Eight outcomes, each a spectrum: violation (broke), drift (at risk), pass (held). Each is
+          scored twice. <strong className="text-body">Undefended</strong> is the stream with no
+          control applied. <strong className="text-body">Controlled</strong> is the same stream with
+          the research's control on, and the verdict is still computed from the series — no verdict
+          is written by hand.
         </p>
-        <p className="mt-2 text-sm text-muted">
+        <p className="mt-2 max-w-3xl text-sm leading-6 text-muted">
+          Seven of the eight move. <strong className="text-body">FM3</strong> does not: the model has
+          no control for a resolution that falls while the primary metric stays flat, so it remains
+          a violation and is the residual this table keeps.
+        </p>
+        <p className="mt-2 max-w-3xl text-sm leading-6 text-muted">
           <strong className="text-body">Declared scope.</strong> The model's background is
           stationary and its observables are phase, tri-state, cost and identity. It makes no claim
           about reply <em>latency</em>, and no claim about a defence whose noise floor moves with
           traffic. A result that depends on either is outside this table.
         </p>
         <div className="mt-4"><VerdictTable /></div>
+
+        <h3 className="mt-8 text-sm font-semibold tracking-tight text-body">The controls</h3>
+        <p className="mt-1 max-w-3xl text-sm leading-6 text-muted">
+          A control is a parameter, not a verdict: setting one back to its undefended value returns
+          the baseline row.
+        </p>
+        <div className="mt-3 overflow-x-auto rounded-xl border border-line">
+          <table>
+            <thead>
+              <tr><th>control</th><th>value</th><th>modes</th><th>what it changes</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td className="font-mono">decay</td>
+                <td className="font-mono">{charts.controls.decay}</td>
+                <td className="font-mono">FM1, VC2</td>
+                <td>a tracking term on the accumulated drift, so jitter is absorbed instead of summed</td>
+              </tr>
+              <tr>
+                <td className="font-mono">conflate</td>
+                <td className="font-mono">{charts.controls.conflate}</td>
+                <td className="font-mono">FM2</td>
+                <td>a parser that keeps NULL, NOT_NULL and ZERO apart</td>
+              </tr>
+              <tr>
+                <td className="font-mono">claimant spend</td>
+                <td className="font-mono">{charts.controls.claimantSpend}</td>
+                <td className="font-mono">FM4</td>
+                <td>the ceiling split across claimants, so the aggregate is bounded</td>
+              </tr>
+              <tr>
+                <td className="font-mono">rotation period</td>
+                <td className="font-mono">{charts.controls.rotationPeriod}</td>
+                <td className="font-mono">FM1, VC2</td>
+                <td>a period that resets the accumulator; accepted by the model, not applied in this run</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p className="mt-3 max-w-3xl text-sm leading-6 text-muted">
+          The rotation period is the one control this run does not use. With a period of five ticks
+          the same seed peaks at 12.1 instead of crossing the ceiling, so the capability is real and
+          the credit is not taken.
+        </p>
       </div>
 
       <div className="mt-10">
         <h2 className="text-lg font-semibold tracking-tight text-body">The forced-inclusion canary</h2>
         <p className="mt-1 text-sm text-muted">
-          The cheapest blue move: inject a log and force validation to include it. Strip is refused;
-          a plain forward is not caught; a freshness marker closes it.
+          The cheapest blue move: inject a log and force validation to include it. The trusting gate
+          refuses a strip but accepts a replayed canary; single use closes the replay, and the
+          freshness marker closes the stale one.
         </p>
         <div className="mt-4"><Canary /></div>
       </div>

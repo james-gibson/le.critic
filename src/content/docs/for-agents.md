@@ -33,7 +33,8 @@ each gate and the failure it prevents.
 
 - The model is `scripts/critic-model.mjs`; there is no other source of truth.
 - The summary and the universe are generated, never hand-edited.
-- The verdicts are a spectrum: `pass` / `drift` / `violation`, never a binary.
+- The verdicts are a spectrum: `pass` / `drift` / `violation`, never a binary. Each mode is scored
+  undefended and controlled, and both columns come out of the model.
 - The rotation ledger (`upstream/rotations.jsonl`) is append-only, and an id is allocated only
   when the line lands.
 - Navigation, section indexes, table of contents, prev/next and counts are derived from the

@@ -2,7 +2,7 @@
 title: The local-time universe
 description: The critic run as segments and keyframes, generated from the model, with no runtime dependency.
 order: 4
-updated: 2026-11-19
+updated: 2026-12-03
 tags: local-time, universe, timeline
 ---
 
@@ -25,6 +25,7 @@ private repo.
 npm run universes   # runs the model, writes src/universes/critic.ts
 ```
 
-Every keyframe's significance maps the verdict: `violation` is 0.9, `drift` is 0.6, `pass` is
-0.35. A violation is the high-significance event; a pass is the low one. See
+Every keyframe's significance maps the **undefended** verdict: `violation` is 0.9, `drift` is 0.6,
+`pass` is 0.35. A violation is the high-significance event; a pass is the low one. Each station's
+text also names the controlled verdict, so the timeline records both. See
 [the universe page](/universes).

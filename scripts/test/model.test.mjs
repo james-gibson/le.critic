@@ -9,6 +9,10 @@
 //   todo    states a property the model does not yet satisfy. Each one names
 //           the gap. They run, they report TODO, and they do not fail the build.
 //           Remove the `todo` option when the gap is closed.
+//
+// None remain. The five that were `todo` closed when the controls landed
+// (decay, a tri-state parser, claimant spend, the canary's own checks, and a
+// rotation input), so every test below now fails the run like any regression.
 
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
@@ -47,39 +51,29 @@ test('VC1 separability stays in its seed band across seeds', () => {
   }
 })
 
-// --- gaps: stated as properties the model should satisfy -------------------
+// --- properties the model now satisfies ------------------------------------
 
-test('VC3 fails when a back-pointer is broken',
-  { todo: 'synthesize() sets every back-pointer to 42:, so fidelity is 1 by construction' },
-  () => {
-    const verdict = vc3(mulberry32(42), 200, { breakEvery: 10 }).verdict
-    assert.equal(verdict, 'violation')
-  })
+test('VC3 fails when a back-pointer is broken', () => {
+  const verdict = vc3(mulberry32(42), 200, { breakEvery: 10 }).verdict
+  assert.equal(verdict, 'violation')
+})
 
-test('VC4 verdict follows its own three checks',
-  { todo: 'the verdict is the literal drift; forwardCaughtPlain=false does not reach it' },
-  () => {
-    const verdict = vc4({ forwardCaughtPlain: false }).verdict
-    assert.equal(verdict, 'violation')
-  })
+test('VC4 verdict follows its own three checks', () => {
+  const verdict = vc4({ forwardCaughtPlain: false }).verdict
+  assert.equal(verdict, 'violation')
+})
 
-test('FM1 verdict uses the decay branch when decay is on',
-  { todo: 'verdict reads noDecay.evicted only; the decay series is computed and discarded' },
-  () => {
-    const r = fm1Series(mulberry32(42), 200, 0.3, 6, 0.9)
-    assert.equal(r.decay.evicted, null)
-    assert.equal(r.verdict, 'pass')
-  })
+test('FM1 verdict uses the decay branch when decay is on', () => {
+  const r = fm1Series(mulberry32(42), 200, 0.3, 6, 0.9)
+  assert.equal(r.decay.evicted, null)
+  assert.equal(r.verdict, 'pass')
+})
 
-test('FM4 verdict depends on per-claimant spend, not a clamp',
-  { todo: 'per = min(ceiling, 40) ignores spend; the verdict is arithmetic on two constants' },
-  () => {
-    assert.equal(fm4(10, 40, { spend: 3 }).verdict, 'pass')
-  })
+test('FM4 verdict depends on per-claimant spend, not a clamp', () => {
+  assert.equal(fm4(10, 40, { spend: 3 }).verdict, 'pass')
+})
 
-test('the attack model accepts a rotation period',
-  { todo: 'critic-model has no rotation input; no defence can be credited with moving the surface' },
-  () => {
-    const r = runAll(42, { rotationPeriod: 5 })
-    assert.equal(r.rotation.period, 5)
-  })
+test('the attack model accepts a rotation period', () => {
+  const r = runAll(42, { rotationPeriod: 5 })
+  assert.equal(r.rotation.period, 5)
+})

@@ -1,6 +1,6 @@
 {
   "seed": 42,
-  "snapshot": "2026-11-19",
+  "snapshot": "2026-12-03",
   "anchor": {
     "real": 42,
     "imaginary": 0
@@ -24,15 +24,37 @@
     "cadenceWindow": 0.15,
     "driftCeiling": 60
   },
+  "controls": {
+    "decay": 0.05,
+    "conflate": 0,
+    "claimantSpend": 4,
+    "rotationPeriod": 0
+  },
+  "rotation": {
+    "period": 0,
+    "enabled": false
+  },
   "verdicts": {
-    "fm1": "violation",
-    "fm2": "violation",
-    "fm3": "violation",
-    "fm4": "violation",
-    "vc1": "pass",
-    "vc2": "drift",
-    "vc3": "pass",
-    "vc4": "drift"
+    "baseline": {
+      "fm1": "violation",
+      "fm2": "violation",
+      "fm3": "violation",
+      "fm4": "violation",
+      "vc1": "pass",
+      "vc2": "drift",
+      "vc3": "pass",
+      "vc4": "violation"
+    },
+    "defended": {
+      "fm1": "pass",
+      "fm2": "pass",
+      "fm3": "violation",
+      "fm4": "pass",
+      "vc1": "pass",
+      "vc2": "pass",
+      "vc3": "pass",
+      "vc4": "pass"
+    }
   },
   "drift": {
     "ticks": 200,
@@ -470,7 +492,32 @@
         "crossed": true
       }
     ],
-    "thresholdJitter": 0.4
+    "thresholdJitter": 0.4,
+    "defended": {
+      "points": [
+        {
+          "jitter": 0.05,
+          "drift": 6.35,
+          "crossed": false
+        },
+        {
+          "jitter": 0.1,
+          "drift": 11.73,
+          "crossed": false
+        },
+        {
+          "jitter": 0.2,
+          "drift": 20.77,
+          "crossed": false
+        },
+        {
+          "jitter": 0.4,
+          "drift": 42.72,
+          "crossed": false
+        }
+      ],
+      "thresholdJitter": null
+    }
   },
   "bleed": {
     "doses": 30,
@@ -542,15 +589,26 @@
   },
   "canary": {
     "stripRefused": true,
-    "forwardCaughtPlain": false,
+    "forwardCaughtPlain": true,
     "forwardCaughtFresh": true,
-    "verdict": "drift"
+    "verdict": "pass",
+    "baseline": {
+      "stripRefused": true,
+      "forwardCaughtPlain": false,
+      "forwardCaughtFresh": true,
+      "verdict": "violation"
+    },
+    "verdicts": {
+      "baseline": "violation",
+      "defended": "pass"
+    }
   },
   "numbers": {
     "mixedStreamAccuracy": 0.975,
     "falseErrDisconnectedRate": 0.395,
     "roundTripFidelity": 1,
     "sybilAggregate": 400,
-    "sybilCeiling": 40
+    "sybilCeiling": 40,
+    "sybilDefendedAggregate": 40
   }
 }

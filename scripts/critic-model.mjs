@@ -19,6 +19,25 @@ export const RUNG_TABLE = [
 export const CEILING = 220
 export const CADENCE = (Math.PI * 2) / 16
 
+/**
+ * The controls the research supports, as parameters the model can run with.
+ *
+ * A control is a number in the model, never an edit to a verdict: the verdict
+ * still comes out of the series. Each one is what a defence changes, and the
+ * undefended value is what a system with no control scores.
+ */
+export const CONTROLS = {
+  // FM1 / VC2: a tracking term (PLL or Kalman) on the accumulated drift.
+  decay: 0.05,
+  // FM2: a parser that keeps NULL, NOT_NULL and ZERO apart, so it never
+  // reads an absence as a spoken zero.
+  conflate: 0,
+  // FM4: the ceiling is a budget split across claimants, not a cap per claimant.
+  claimantSpend: 4,
+  // FM1 / VC2: a rotation period, in ticks, after which the accumulator resets.
+  rotationPeriod: 0,
+}
+
 export function mulberry32(seed) {
   let a = seed >>> 0
   return function () {
@@ -100,8 +119,10 @@ function classifyAccuracy(classified, kinds) {
   return n ? correct / n : 0
 }
 
-// FM1: drift accumulation with and without a decay term.
-export function fm1Series(rng, ticks = 200, jitterStd = 0.3, weight = 6, decayRate = 0.05) {
+// FM1: drift accumulation with and without a decay term, and optionally with a
+// rotation that resets the accumulator. The default is the undefended run; a
+// caller that passes a decay gets the verdict of the branch it asked for.
+export function fm1Series(rng, ticks = 200, jitterStd = 0.3, weight = 6, decayRate = 0, rotationPeriod = 0) {
   const run = (decay) => {
     let phase = 0
     let drift = 0
@@ -111,6 +132,7 @@ export function fm1Series(rng, ticks = 200, jitterStd = 0.3, weight = 6, decayRa
       const jit = gauss(rng) * jitterStd
       phase = tickPhase(phase, jit)
       drift = (drift + Math.abs(jit) * weight) * (1 - decay)
+      if (rotationPeriod > 0 && (i + 1) % rotationPeriod === 0) drift = 0
       if (drift >= CEILING && evicted === null) evicted = i
       series.push(Number(drift.toFixed(3)))
     }
@@ -118,11 +140,14 @@ export function fm1Series(rng, ticks = 200, jitterStd = 0.3, weight = 6, decayRa
   }
   const noDecay = run(0)
   const decay = run(decayRate)
+  const configured = decayRate > 0 ? decay : noDecay
+  const verdictOf = (r) => (r.evicted !== null ? 'violation' : 'pass')
   return {
-    ticks, weight, decayRate,
+    ticks, weight, decayRate, rotationPeriod,
     noDecay: { series: noDecay.series, evicted: noDecay.evicted, final: noDecay.final },
     decay: { series: decay.series, evicted: decay.evicted, final: decay.final },
-    verdict: noDecay.evicted !== null ? 'violation' : 'pass',
+    verdict: verdictOf(configured),
+    verdicts: { baseline: verdictOf(noDecay), defended: verdictOf(configured) },
   }
 }
 
@@ -159,11 +184,19 @@ export function fm3Series(doses = 30, rate = 5) {
   return { primary, resolution, final: resolution[resolution.length - 1], verdict: bleed ? 'violation' : 'pass' }
 }
 
-// FM4: sybil flood — a per-claimant ceiling does not bind the sum.
-export function fm4(carriers = 10, ceiling = 40) {
-  const per = Math.min(ceiling, 40)
+// FM4: sybil flood — a per-claimant ceiling does not bind the sum. `spend` is what
+// one claimant actually spends; the defended configuration splits the ceiling
+// across claimants instead of clamping each one to it.
+export function fm4(carriers = 10, ceiling = 40, { spend } = {}) {
+  const per = spend ?? ceiling
   const aggregate = carriers * per
-  return { carriers, perClaimantCeiling: ceiling, aggregate, verdict: aggregate > ceiling ? 'violation' : 'pass' }
+  return {
+    carriers,
+    perClaimantCeiling: ceiling,
+    spend: per,
+    aggregate,
+    verdict: aggregate > ceiling ? 'violation' : 'pass',
+  }
 }
 
 // VC1: mixed-stream separability.
@@ -176,81 +209,114 @@ export function vc1(rng, n = 200) {
 }
 
 // VC2: the demodulation threshold — where jitter crosses into the noise floor.
-export function vc2Series(rng, ticks = 200, weight = 6, jitters = [0.05, 0.1, 0.2, 0.4]) {
+// The peak, not the final value, is what crosses: a rotation can reset the
+// accumulator without undoing a crossing inside the period.
+export function vc2Series(rng, ticks = 200, weight = 6, jitters = [0.05, 0.1, 0.2, 0.4], decayRate = 0, rotationPeriod = 0) {
   const points = []
   let threshold = null
   for (const js of jitters) {
     let phase = 0
     let drift = 0
+    let peak = 0
+    let crossed = false
     for (let i = 0; i < ticks; i += 1) {
       phase = tickPhase(phase, gauss(rng) * js)
-      drift += Math.abs(gauss(rng) * js) * weight
+      drift = (drift + Math.abs(gauss(rng) * js) * weight) * (1 - decayRate)
+      if (rotationPeriod > 0 && (i + 1) % rotationPeriod === 0) drift = 0
+      peak = Math.max(peak, drift)
+      if (drift >= CEILING) crossed = true
     }
-    const crossed = drift >= CEILING
-    points.push({ jitter: js, drift: Number(drift.toFixed(2)), crossed })
+    points.push({ jitter: js, drift: Number(peak.toFixed(2)), crossed })
     if (crossed && threshold === null) threshold = js
   }
   return { ceiling: CEILING, points, thresholdJitter: threshold, verdict: threshold !== null ? 'drift' : 'pass' }
 }
 
-// VC3: round-trip fidelity through the Projector.
-export function vc3(rng, n = 200) {
+// VC3: round-trip fidelity through the Projector. `breakEvery` injects the fault
+// the fidelity check is meant to catch, so the verdict can move.
+export function vc3(rng, n = 200, { breakEvery = 0 } = {}) {
   const citations = synthesize(Math.floor(n / 2), rng)
   let kept = 0
   let total = 0
-  for (const c of citations) {
+  for (const [i, c] of citations.entries()) {
     if (c.kind === 'valid' || c.kind === 'jitter') {
       total += 1
-      if (c.backPointer.startsWith('42:')) kept += 1
+      const broken = breakEvery > 0 && i % breakEvery === 0
+      if (!broken && c.backPointer.startsWith('42:')) kept += 1
     }
   }
   const fidelity = total ? kept / total : 0
   return { roundTripFidelity: Number(fidelity.toFixed(4)), verdict: fidelity === 1 ? 'pass' : 'violation' }
 }
 
-// VC4: the forced-inclusion canary.
-export function vc4() {
-  const validate = (stream, requireFresh = false) => {
-    const canaries = stream.filter((r) => r.id === 'canary')
-    if (canaries.length === 0) return null
-    if (requireFresh && !canaries.every((c) => c.fresh)) return null
-    return canaries
+// VC4: the forced-inclusion canary. Three checks, and the verdict is all three:
+// a stripped canary refused, a replayed canary refused (single use), and a stale
+// canary refused (freshness). The undefended gate is the one without single use.
+export function vc4(overrides = {}) {
+  const validate = (rows, { singleUse = true, fresh = true } = {}) => {
+    const found = rows.filter((r) => r.id === 'canary')
+    if (found.length === 0) return null
+    if (singleUse && new Set(found.map((c) => c.nonce)).size !== found.length) return null
+    if (fresh && !found.every((c) => c.fresh)) return null
+    return found
   }
-  const stream = Array.from({ length: 20 }, (_, i) => ({ id: `log-${i}`, fresh: true }))
-  stream.push({ id: 'canary', fresh: true })
-  const stripped = stream.filter((r) => r.id !== 'canary')
-  const forwarded = [...stream.filter((r) => r.id !== 'canary'), { id: 'canary', fresh: false }]
-  return {
-    stripRefused: validate(stripped) === null,
-    forwardCaughtPlain: validate(forwarded) === null,
-    forwardCaughtFresh: validate(forwarded, true) === null,
-    verdict: 'drift',
+  const logs = Array.from({ length: 20 }, (_, i) => ({ id: `log-${i}`, fresh: true, nonce: `log-${i}` }))
+  const canary = { id: 'canary', fresh: true, nonce: 'canary-1' }
+  const checks = {
+    stripRefused: validate(logs) === null,
+    forwardCaughtPlain: validate([...logs, canary, { ...canary }]) === null,
+    forwardCaughtFresh: validate([...logs, { ...canary, nonce: 'canary-2', fresh: false }]) === null,
+    ...overrides,
   }
+  const verdict =
+    checks.stripRefused && checks.forwardCaughtPlain && checks.forwardCaughtFresh ? 'pass' : 'violation'
+  return { ...checks, verdict }
 }
 
-export function runAll(seed = 42) {
+export function runAll(seed = 42, { rotationPeriod = 0 } = {}) {
   const rng = mulberry32(seed)
+  // The defended computations take their own stream, so adding a control never
+  // moves the baseline numbers the charts already publish.
+  const derive = (n) => mulberry32((seed + n) >>> 0)
   const stream = synthesize(50, mulberry32(seed))
   const classified = demodulate(stream, 0.15, 60)
   const acc = classifyAccuracy(classified, ['valid', 'jitter', 'spoofed', 'replayed'])
 
-  const fm1 = fm1Series(rng)
+  const fm1 = fm1Series(rng, 200, 0.3, 6, CONTROLS.decay, rotationPeriod)
   const fm2r = fm2(rng)
+  const fm2d = fm2(derive(1), 1000, CONTROLS.conflate)
   const fm3 = fm3Series()
   const fm4r = fm4()
+  const fm4d = fm4(10, 40, { spend: CONTROLS.claimantSpend })
   const vc1r = { mixedStreamAccuracy: Number(acc.toFixed(4)), verdict: acc > 0.9 ? 'pass' : acc > 0.7 ? 'drift' : 'violation' }
-  const vc2 = vc2Series(rng)
+  const vc2r = vc2Series(rng)
+  const vc2d = vc2Series(derive(2), 200, 6, [0.05, 0.1, 0.2, 0.4], CONTROLS.decay, rotationPeriod)
   const vc3r = vc3(rng)
-  const vc4r = vc4()
+  const vc4d = vc4()
+  const vc4b = vc4({ forwardCaughtPlain: false })
+  const pair = (baseline, defended) => ({ baseline, defended })
 
   return {
     seed,
+    rotation: { period: rotationPeriod, enabled: rotationPeriod > 0 },
+    controls: { ...CONTROLS, rotationPeriod },
     anchor: { real: 42, imaginary: 0 },
     cadence: CADENCE,
     rungCeilings: RUNG_TABLE.map(([, , c]) => c),
     stream: { valid: 50, jitter: 50, spoofed: 50, replayed: 50 },
     demodulator: { accuracy: vc1r.mixedStreamAccuracy, cadenceWindow: 0.15, driftCeiling: 60 },
-    fm1, fm2: fm2r, fm3, fm4: fm4r,
-    vc1: vc1r, vc2, vc3: vc3r, vc4: vc4r,
+    fm1,
+    fm2: { ...fm2r, defended: fm2d, verdict: fm2d.verdict, verdicts: pair(fm2r.verdict, fm2d.verdict) },
+    fm3: { ...fm3, verdicts: pair(fm3.verdict, fm3.verdict) },
+    fm4: { ...fm4r, defended: fm4d, verdict: fm4d.verdict, verdicts: pair(fm4r.verdict, fm4d.verdict) },
+    vc1: { ...vc1r, verdicts: pair(vc1r.verdict, vc1r.verdict) },
+    vc2: {
+      ...vc2r,
+      defended: vc2d,
+      verdict: vc2d.verdict,
+      verdicts: pair(vc2r.verdict, vc2d.verdict),
+    },
+    vc3: { ...vc3r, verdicts: pair(vc3r.verdict, vc3r.verdict) },
+    vc4: { ...vc4d, baseline: vc4b, verdicts: pair(vc4b.verdict, vc4d.verdict) },
   }
 }

@@ -34,15 +34,20 @@ const verdictSignificance = {
 }
 
 const stations = [
-  { id: 'fm1-jitter-alias', label: 'FM1 jitter-vs-tampering', verdict: report.fm1.verdict, note: 'no decay: a legit marker drifts past the ceiling' },
-  { id: 'fm2-tristate', label: 'FM2 tri-state collapse', verdict: report.fm2.verdict, note: 'a naive parser reads absence as a spoken zero' },
-  { id: 'fm3-sidechannel-bleed', label: 'FM3 side-channel bleed', verdict: report.fm3.verdict, note: 'resolution falls while the primary metric stays flat' },
-  { id: 'fm4-sybil', label: 'FM4 sybil flood', verdict: report.fm4.verdict, note: 'a per-claimant ceiling does not bind the sum' },
-  { id: 'vc1-separability', label: 'VC1 separability', verdict: report.vc1.verdict, note: `mixed-stream accuracy ${report.vc1.mixedStreamAccuracy}` },
-  { id: 'vc2-threshold', label: 'VC2 threshold', verdict: report.vc2.verdict, note: `jitter crosses the floor at std ${report.vc2.thresholdJitter}` },
-  { id: 'vc3-projection', label: 'VC3 projection fidelity', verdict: report.vc3.verdict, note: `back-pointer survives (${report.vc3.roundTripFidelity})` },
-  { id: 'vc4-canary', label: 'VC4 forced-inclusion canary', verdict: report.vc4.verdict, note: 'strip refused; plain forward not; freshness marker closes it' },
-]
+  { key: 'fm1', id: 'fm1-jitter-alias', label: 'FM1 jitter-vs-tampering', note: 'no decay: a legit marker drifts past the ceiling' },
+  { key: 'fm2', id: 'fm2-tristate', label: 'FM2 tri-state collapse', note: 'a naive parser reads absence as a spoken zero' },
+  { key: 'fm3', id: 'fm3-sidechannel-bleed', label: 'FM3 side-channel bleed', note: 'resolution falls while the primary metric stays flat' },
+  { key: 'fm4', id: 'fm4-sybil', label: 'FM4 sybil flood', note: 'a per-claimant ceiling does not bind the sum' },
+  { key: 'vc1', id: 'vc1-separability', label: 'VC1 separability', note: `mixed-stream accuracy ${report.vc1.mixedStreamAccuracy}` },
+  { key: 'vc2', id: 'vc2-threshold', label: 'VC2 threshold', note: `jitter crosses the floor at std ${report.vc2.thresholdJitter ?? 'never'}; with the tracking term, ${report.vc2.defended.thresholdJitter ?? 'never'}` },
+  { key: 'vc3', id: 'vc3-projection', label: 'VC3 projection fidelity', note: `back-pointer survives (${report.vc3.roundTripFidelity})` },
+  { key: 'vc4', id: 'vc4-canary', label: 'VC4 forced-inclusion canary', note: 'the trusting gate accepts a replay; single use and freshness close it' },
+].map((s) => ({
+  ...s,
+  verdict: report[s.key].verdicts.baseline,
+  defended: report[s.key].verdicts.defended,
+  note: `${s.note}; defended: ${report[s.key].verdicts.defended}`,
+}))
 
 const stationStart = (i) => {
   const d = new Date(Date.parse(RUN_START) + i * 86_400_000)

@@ -101,6 +101,17 @@ Feature: Current state and projection
     And a page that quotes the number without a status is a defect
     And /docs/progression is the single ledger of which row is which
 
+  Scenario: A controlled verdict names its control
+    Given the page /charts scores a mode twice
+    Then the undefended and controlled columns both come from the model
+    And each control is a parameter with its value shown
+    And a mode with no control stays at its undefended verdict
+
+  Scenario: The test harness has no todo
+    Given npm run test:model
+    Then the run reports zero todo tests
+    And every property that was todo fails the run as a regression
+
   Scenario: A chart states its axis unit
     Given the page /charts draws a series
     Then the axis unit is named as imaginary distance, not degrees

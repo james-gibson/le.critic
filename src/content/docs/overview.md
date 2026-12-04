@@ -2,7 +2,7 @@
 title: The claim
 description: What the critic argues, the premise it tests, and what it does not show. A verdict is a position on a curve, not an assurance.
 order: 1
-updated: 2026-12-02
+updated: 2026-12-03
 tags: critic, claim, premise, scope
 ---
 
@@ -30,8 +30,9 @@ The model reports `pass`, `drift` or `violation`. A verdict is a position on a c
 not a guarantee. Two things follow:
 
 - **The inputs are declared.** Each verdict names the authored constant it depends on, and where it flips.
-- **Some verdicts cannot move yet.** The critic's own test harness marks those as open. A verdict that
-  cannot move is structural, and the page says so.
+- **Each verdict is scored twice.** The undefended stream and the same stream under a declared control
+  both come out of the model, and the [charts](/charts) show the pair. One mode has no control, so it
+  stays a violation rather than being explained away.
 
 ## A number carries its status
 
@@ -45,7 +46,10 @@ test exists: the curve a claim predicts, marked projected until the model can pr
 
 - It does not show that a live service is safe. It models a stream, and the only live-surface measurement is one probe.
 - It does not price a failure that announces nothing. A silent failure costs zero in a model built on refusals, and that is a limit of the model, not a result.
-- It does not show that rotation defends anything. The attack model takes no rotation input, and the rotation in this repository only governs publishing.
+- It does not credit rotation with a result. The model takes a rotation period, and the published run
+  sets it to zero: with a period of five ticks the same seed peaks at 12.1 instead of crossing the
+  ceiling, which is capacity shown, not a defence claimed. That period is not the publish rotation in
+  this repository, which only governs publishing.
 
 Each of these is listed with its status on the [refusals](/docs/refusals) page, next to what is covered.
 

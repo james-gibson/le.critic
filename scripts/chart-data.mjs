@@ -21,21 +21,37 @@ const report = runAll(42)
 
 const summary = {
   seed: report.seed,
-  snapshot: '2026-11-19',
+  snapshot: '2026-12-03',
   anchor: report.anchor,
   cadence: Number(report.cadence.toFixed(4)),
   rungCeilings: report.rungCeilings,
   stream: report.stream,
   demodulator: report.demodulator,
+  controls: report.controls,
+  rotation: report.rotation,
+  // Every mode is scored twice: the undefended stream, and the same stream with
+  // the declared control applied. Both come out of the model.
   verdicts: {
-    fm1: report.fm1.verdict,
-    fm2: report.fm2.verdict,
-    fm3: report.fm3.verdict,
-    fm4: report.fm4.verdict,
-    vc1: report.vc1.verdict,
-    vc2: report.vc2.verdict,
-    vc3: report.vc3.verdict,
-    vc4: report.vc4.verdict,
+    baseline: {
+      fm1: report.fm1.verdicts.baseline,
+      fm2: report.fm2.verdicts.baseline,
+      fm3: report.fm3.verdicts.baseline,
+      fm4: report.fm4.verdicts.baseline,
+      vc1: report.vc1.verdicts.baseline,
+      vc2: report.vc2.verdicts.baseline,
+      vc3: report.vc3.verdicts.baseline,
+      vc4: report.vc4.verdicts.baseline,
+    },
+    defended: {
+      fm1: report.fm1.verdicts.defended,
+      fm2: report.fm2.verdicts.defended,
+      fm3: report.fm3.verdicts.defended,
+      fm4: report.fm4.verdicts.defended,
+      vc1: report.vc1.verdicts.defended,
+      vc2: report.vc2.verdicts.defended,
+      vc3: report.vc3.verdicts.defended,
+      vc4: report.vc4.verdicts.defended,
+    },
   },
   // The three "model vs observed" series the charts page draws, in the shape of
   // le.critic's clear-day residual: a declared curve, the measured curve,
@@ -54,6 +70,10 @@ const summary = {
     ceiling: report.vc2.ceiling,
     points: report.vc2.points,
     thresholdJitter: report.vc2.thresholdJitter,
+    defended: {
+      points: report.vc2.defended.points,
+      thresholdJitter: report.vc2.defended.thresholdJitter,
+    },
   },
   bleed: {
     doses: report.fm3.primary.length,
@@ -68,6 +88,7 @@ const summary = {
     roundTripFidelity: report.vc3.roundTripFidelity,
     sybilAggregate: report.fm4.aggregate,
     sybilCeiling: report.fm4.perClaimantCeiling,
+    sybilDefendedAggregate: report.fm4.defended.aggregate,
   },
 }
 

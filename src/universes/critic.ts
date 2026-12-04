@@ -138,7 +138,7 @@ export const criticRunUniverse: LocalTimeUniverse = {
         "end": at('2026-11-27T00:00:00.000Z'),
         "type": "phase",
         "status": "active",
-        "description": "VC4 forced-inclusion canary — drift"
+        "description": "VC4 forced-inclusion canary — violation"
       }
     ],
     "keyframes": [
@@ -153,7 +153,7 @@ export const criticRunUniverse: LocalTimeUniverse = {
         "type": "milestone",
         "precision": DAY_NS,
         "certainty": 1,
-        "description": "FM1 jitter-vs-tampering: no decay: a legit marker drifts past the ceiling"
+        "description": "FM1 jitter-vs-tampering: no decay: a legit marker drifts past the ceiling; defended: pass"
       },
       {
         "id": "fm2-tristate",
@@ -166,7 +166,7 @@ export const criticRunUniverse: LocalTimeUniverse = {
         "type": "milestone",
         "precision": DAY_NS,
         "certainty": 1,
-        "description": "FM2 tri-state collapse: a naive parser reads absence as a spoken zero"
+        "description": "FM2 tri-state collapse: a naive parser reads absence as a spoken zero; defended: pass"
       },
       {
         "id": "fm3-sidechannel-bleed",
@@ -179,7 +179,7 @@ export const criticRunUniverse: LocalTimeUniverse = {
         "type": "milestone",
         "precision": DAY_NS,
         "certainty": 1,
-        "description": "FM3 side-channel bleed: resolution falls while the primary metric stays flat"
+        "description": "FM3 side-channel bleed: resolution falls while the primary metric stays flat; defended: violation"
       },
       {
         "id": "fm4-sybil",
@@ -192,7 +192,7 @@ export const criticRunUniverse: LocalTimeUniverse = {
         "type": "milestone",
         "precision": DAY_NS,
         "certainty": 1,
-        "description": "FM4 sybil flood: a per-claimant ceiling does not bind the sum"
+        "description": "FM4 sybil flood: a per-claimant ceiling does not bind the sum; defended: pass"
       },
       {
         "id": "vc1-separability",
@@ -205,7 +205,7 @@ export const criticRunUniverse: LocalTimeUniverse = {
         "type": "milestone",
         "precision": DAY_NS,
         "certainty": 1,
-        "description": "VC1 separability: mixed-stream accuracy 0.975"
+        "description": "VC1 separability: mixed-stream accuracy 0.975; defended: pass"
       },
       {
         "id": "vc2-threshold",
@@ -218,7 +218,7 @@ export const criticRunUniverse: LocalTimeUniverse = {
         "type": "milestone",
         "precision": DAY_NS,
         "certainty": 1,
-        "description": "VC2 threshold: jitter crosses the floor at std 0.4"
+        "description": "VC2 threshold: jitter crosses the floor at std 0.4; with the tracking term, never; defended: pass"
       },
       {
         "id": "vc3-projection",
@@ -231,20 +231,20 @@ export const criticRunUniverse: LocalTimeUniverse = {
         "type": "milestone",
         "precision": DAY_NS,
         "certainty": 1,
-        "description": "VC3 projection fidelity: back-pointer survives (1)"
+        "description": "VC3 projection fidelity: back-pointer survives (1); defended: pass"
       },
       {
         "id": "vc4-canary",
         "timestamp": at('2026-11-26T12:00:00.000Z'),
-        "significance": 0.6,
+        "significance": 0.9,
         "tags": [
           "vc4",
-          "drift"
+          "violation"
         ],
         "type": "milestone",
         "precision": DAY_NS,
         "certainty": 1,
-        "description": "VC4 forced-inclusion canary: strip refused; plain forward not; freshness marker closes it"
+        "description": "VC4 forced-inclusion canary: the trusting gate accepts a replay; single use and freshness close it; defended: pass"
       }
     ],
     "windows": {
