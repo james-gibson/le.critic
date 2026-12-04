@@ -30,3 +30,5 @@
 {"event":"rotation","rotation":"r000015","isotope":"docs","subject":"1172b7e1df33d012f9b75152004db52776cb0f70","gates":["build","smoke","guard"],"at":"2026-12-03T21:50:33.309Z"}
 {"event":"open","isotope":"docs","note":"charts: the axis is distance, not degrees","at":"2026-12-03T22:19:10.148Z"}
 {"event":"rotation","rotation":"r000016","isotope":"docs","subject":"418524bb2f559ea3cabbaa62d020f1ec83f9236b","gates":["build","smoke","guard"],"at":"2026-12-03T22:19:10.307Z"}
+{"event":"open","isotope":"docs","note":"model: undefended and controlled verdicts, five todo tests closed","at":"2026-12-04T00:16:51.381Z"}
+{"event":"rotation","rotation":"r000017","isotope":"docs","subject":"1094d1b53448f5416b32765f75093a5a84cd8707","gates":["build","smoke","guard"],"at":"2026-12-04T00:16:51.557Z"}
